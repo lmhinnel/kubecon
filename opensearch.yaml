@@ -1,0 +1,28 @@
+singleNode: true
+persistence:
+  size: 10Gi
+
+extraEnvs:
+  - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
+    value: "StrongPassword!123"
+
+config:
+  opensearch.yml: |
+    cluster.name: opensearch-cluster
+    network.host: 0.0.0.0
+    plugins.security.disabled: true
+
+resources:
+  requests:
+    cpu: 256m
+    memory: 512Mi
+  limits:
+    cpu: 500m
+    memory: 1Gi
+
+ingress:
+  enabled: true
+  ingressClassName: nginx
+  path: /
+  hosts:
+    - opensearch-api.local

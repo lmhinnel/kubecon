@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hotrod
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hotrod
+  template:
+    metadata:
+      labels:
+        app: hotrod
+    spec:
+      containers:
+        - name: hotrod
+          image: jaegertracing/example-hotrod:latest
+          args:
+            - all
+          env:
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://otelcol-opentelemetry-collector.otel-system.svc.cluster.local:4318
+          ports:
+            - containerPort: 8080
+            - containerPort: 8083
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+            requests:
+              cpu: "250m"
+              memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hotrod
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector:
+    app: hotrod
+  ports:
+    - name: ui
+      port: 8080
+      targetPort: 8080
+    - name: admin
+      port: 8083
+      targetPort: 8083

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: hotrod
+description: HotROD demo application for Jaeger tracing
+version: 0.1.0
+appVersion: latest

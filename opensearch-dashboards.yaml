@@ -1,0 +1,22 @@
+opensearchHosts: "http://opensearch-cluster-master-headless.opensearch.svc.cluster.local:9200"
+
+extraEnvs:
+  - name: DISABLE_SECURITY_DASHBOARDS_PLUGIN
+    value: "true"
+
+config:
+  opensearch_dashboards.yml: |
+    data_source.enabled: true
+    workspace.enabled: true
+    explore.enabled: true
+
+ingress:
+  enabled: false
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
