@@ -23,7 +23,7 @@ releases:
   chart: ingress-nginx/ingress-nginx
   version: 4.11.3
   values:
-    - ./ingress-nginx.yaml
+    - ./values/ingress-nginx.yaml
 
 - name: hotrod
   namespace: jaeger-system
@@ -36,7 +36,7 @@ releases:
   chart: opensearch/opensearch
   version: 3.7.0
   values:
-    - ./opensearch.yaml
+    - ./values/opensearch.yaml
 
 - name: opensearch-dashboards
   namespace: opensearch
@@ -46,12 +46,12 @@ releases:
     - opensearch/opensearch
     - ingress-nginx/ingress-nginx
   values:
-    - ./opensearch-dashboards.yaml
+    - ./values/opensearch-dashboards.yaml
   hooks:
   - events: ["postsync"]
     showlogs: true
     command: kubectl
-    args: ["apply", "-f", "./opensearch-dashboards-ingress.yaml"]
+    args: ["apply", "-f", "./values/opensearch-dashboards-ingress.yaml"]
 
 - name: vm-operator
   namespace: monitoring
@@ -65,7 +65,7 @@ releases:
   needs:
     - monitoring/vm-operator
   values:
-    - ./victoriatraces.yaml
+    - ./values/victoriatraces.yaml
 
 - name: jaeger
   namespace: jaeger-system
@@ -76,7 +76,7 @@ releases:
     - monitoring/victoriatraces
     - ingress-nginx/ingress-nginx
   values:
-    - ./jaeger.yaml
+    - ./values/jaeger.yaml
     
 - name: otelcol
   namespace: otel-system
@@ -87,5 +87,5 @@ releases:
     - jaeger-system/jaeger
     - monitoring/victoriatraces
   values:
-    - ./otelcol.yaml
+    - ./values/otelcol.yaml
     

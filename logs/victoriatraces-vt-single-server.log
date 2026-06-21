@@ -1,0 +1,16 @@
+{"ts":"2026-06-21T09:20:24.358Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/logger/flag.go:12","msg":"build version: victoria-traces-20260618-021752-tags-v0.9.3-0-g09ed7a339"}
+{"ts":"2026-06-21T09:20:24.358Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/logger/flag.go:13","msg":"command-line flags"}
+{"ts":"2026-06-21T09:20:24.358Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/logger/flag.go:20","msg":"  -envflag.enable=\"true\""}
+{"ts":"2026-06-21T09:20:24.358Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/logger/flag.go:20","msg":"  -envflag.prefix=\"VM_\""}
+{"ts":"2026-06-21T09:20:24.358Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/logger/flag.go:20","msg":"  -http.shutdownDelay=\"15s\""}
+{"ts":"2026-06-21T09:20:24.358Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/logger/flag.go:20","msg":"  -httpListenAddr=\":10428\""}
+{"ts":"2026-06-21T09:20:24.358Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/logger/flag.go:20","msg":"  -loggerFormat=\"json\""}
+{"ts":"2026-06-21T09:20:24.358Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/logger/flag.go:20","msg":"  -retentionPeriod=\"1\""}
+{"ts":"2026-06-21T09:20:24.358Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/logger/flag.go:20","msg":"  -storageDataPath=\"/storage\""}
+{"ts":"2026-06-21T09:20:24.358Z","level":"info","caller":"VictoriaTraces/app/victoria-traces/main.go:44","msg":"starting VictoriaTraces at \"[:10428]\"..."}
+{"ts":"2026-06-21T09:20:24.358Z","level":"info","caller":"VictoriaTraces/app/vtstorage/main.go:147","msg":"opening storage at -storageDataPath=/storage"}
+{"ts":"2026-06-21T09:20:24.360Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/memory/memory.go:45","msg":"limiting caches to 322122547 bytes, leaving 214748365 bytes to the OS according to -memory.allowedPercent=60, system memory limit 536870912 bytes"}
+{"ts":"2026-06-21T09:20:24.378Z","level":"info","caller":"VictoriaTraces/app/vtstorage/main.go:154","msg":"successfully opened storage in 0.019 seconds; smallParts: 22; bigParts: 0; smallPartBlocks: 695; bigPartBlocks: 0; smallPartRows: 12199; bigPartRows: 0; smallPartSize: 1108310 bytes; bigPartSize: 0 bytes"}
+{"ts":"2026-06-21T09:20:24.378Z","level":"info","caller":"VictoriaTraces/app/victoria-traces/main.go:59","msg":"started VictoriaTraces in 0.019 seconds; see https://docs.victoriametrics.com/victoriatraces/"}
+{"ts":"2026-06-21T09:20:24.378Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/httpserver/httpserver.go:147","msg":"started server at http://0.0.0.0:10428/"}
+{"ts":"2026-06-21T09:20:24.378Z","level":"info","caller":"VictoriaMetrics@v1.143.0/lib/httpserver/httpserver.go:149","msg":"pprof handlers are exposed at http://0.0.0.0:10428/debug/pprof/"}

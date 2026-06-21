@@ -1,0 +1,500 @@
+[2026-06-21T09:23:57,907][INFO ][o.o.e.NodeEnvironment    ] [opensearch-cluster-master-0] using [1] data paths, mounts [[/usr/share/opensearch/data (/dev/nvme0n1p2)]], net usable_space [161.8gb], net total_space [467.8gb], types [ext4]
+[2026-06-21T09:23:57,908][INFO ][o.o.e.NodeEnvironment    ] [opensearch-cluster-master-0] heap size [512mb], compressed ordinary object pointers [true]
+[2026-06-21T09:23:58,511][DEPRECATION][o.o.d.c.n.DiscoveryNodeRole] [opensearch-cluster-master-0] Assigning [master] role in setting [node.roles] is deprecated. To promote inclusive language, please use [cluster_manager] role instead.
+[2026-06-21T09:23:58,912][INFO ][o.o.n.Node               ] [opensearch-cluster-master-0] node name [opensearch-cluster-master-0], node ID [FU_GPCnOT7G-It5W92g2jw], cluster name [opensearch-cluster], roles [ingest, remote_cluster_client, master, data]
+[2026-06-21T09:23:59,223][INFO ][o.o.e.ExtensionsManager  ] [opensearch-cluster-master-0] ExtensionsManager initialized
+[2026-06-21T09:24:05,716][WARN ][stderr                   ] [opensearch-cluster-master-0] SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+[2026-06-21T09:24:05,716][WARN ][stderr                   ] [opensearch-cluster-master-0] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-06-21T09:24:05,717][WARN ][stderr                   ] [opensearch-cluster-master-0] SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[2026-06-21T09:24:08,119][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index _na_ from [false] to [true]
+[2026-06-21T09:24:08,119][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index _na_.
+[2026-06-21T09:24:08,119][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index _na_ with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:09,306][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index _na_ from [false] to [true]
+[2026-06-21T09:24:09,306][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index _na_.
+[2026-06-21T09:24:09,306][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index _na_ with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:17,518][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for MATCH_ALL: org.opensearch.transport.grpc.proto.request.search.query.MatchAllQueryBuilderProtoConverter
+[2026-06-21T09:24:17,518][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for MATCH_NONE: org.opensearch.transport.grpc.proto.request.search.query.MatchNoneQueryBuilderProtoConverter
+[2026-06-21T09:24:17,519][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for TERM: org.opensearch.transport.grpc.proto.request.search.query.TermQueryBuilderProtoConverter
+[2026-06-21T09:24:17,519][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for TERMS: org.opensearch.transport.grpc.proto.request.search.query.TermsQueryBuilderProtoConverter
+[2026-06-21T09:24:17,519][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for MATCH_PHRASE: org.opensearch.transport.grpc.proto.request.search.query.MatchPhraseQueryBuilderProtoConverter
+[2026-06-21T09:24:17,519][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for MULTI_MATCH: org.opensearch.transport.grpc.proto.request.search.query.MultiMatchQueryBuilderProtoConverter
+[2026-06-21T09:24:17,520][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for BOOL: org.opensearch.transport.grpc.proto.request.search.query.BoolQueryBuilderProtoConverter
+[2026-06-21T09:24:17,520][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for SCRIPT: org.opensearch.transport.grpc.proto.request.search.query.ScriptQueryBuilderProtoConverter
+[2026-06-21T09:24:17,520][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for EXISTS: org.opensearch.transport.grpc.proto.request.search.query.ExistsQueryBuilderProtoConverter
+[2026-06-21T09:24:17,520][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for REGEXP: org.opensearch.transport.grpc.proto.request.search.query.RegexpQueryBuilderProtoConverter
+[2026-06-21T09:24:17,520][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for WILDCARD: org.opensearch.transport.grpc.proto.request.search.query.WildcardQueryBuilderProtoConverter
+[2026-06-21T09:24:17,521][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for GEO_BOUNDING_BOX: org.opensearch.transport.grpc.proto.request.search.query.GeoBoundingBoxQueryBuilderProtoConverter
+[2026-06-21T09:24:17,521][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for GEO_DISTANCE: org.opensearch.transport.grpc.proto.request.search.query.GeoDistanceQueryBuilderProtoConverter
+[2026-06-21T09:24:17,521][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for NESTED: org.opensearch.transport.grpc.proto.request.search.query.NestedQueryBuilderProtoConverter
+[2026-06-21T09:24:17,521][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for IDS: org.opensearch.transport.grpc.proto.request.search.query.IdsQueryBuilderProtoConverter
+[2026-06-21T09:24:17,521][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for RANGE: org.opensearch.transport.grpc.proto.request.search.query.RangeQueryBuilderProtoConverter
+[2026-06-21T09:24:17,522][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for TERMS_SET: org.opensearch.transport.grpc.proto.request.search.query.TermsSetQueryBuilderProtoConverter
+[2026-06-21T09:24:17,522][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for CONSTANT_SCORE: org.opensearch.transport.grpc.proto.request.search.query.ConstantScoreQueryBuilderProtoConverter
+[2026-06-21T09:24:17,522][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for FUZZY: org.opensearch.transport.grpc.proto.request.search.query.FuzzyQueryBuilderProtoConverter
+[2026-06-21T09:24:17,522][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for PREFIX: org.opensearch.transport.grpc.proto.request.search.query.PrefixQueryBuilderProtoConverter
+[2026-06-21T09:24:17,523][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for MATCH: org.opensearch.transport.grpc.proto.request.search.query.MatchQueryBuilderProtoConverter
+[2026-06-21T09:24:17,523][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for MATCH_BOOL_PREFIX: org.opensearch.transport.grpc.proto.request.search.query.MatchBoolPrefixQueryBuilderProtoConverter
+[2026-06-21T09:24:17,600][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for MATCH_PHRASE_PREFIX: org.opensearch.transport.grpc.proto.request.search.query.MatchPhrasePrefixQueryBuilderProtoConverter
+[2026-06-21T09:24:17,600][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for FUNCTION_SCORE: org.opensearch.transport.grpc.proto.request.search.query.functionscore.FunctionScoreQueryBuilderProtoConverter
+[2026-06-21T09:24:17,600][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Set registry on 24 converters
+[2026-06-21T09:24:17,600][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterRegistryImpl] [opensearch-cluster-master-0] Registered 24 built-in query converters
+[2026-06-21T09:24:17,601][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered aggregation converter for MIN: org.opensearch.transport.grpc.proto.request.search.aggregation.metrics.MinAggregationBuilderProtoConverter
+[2026-06-21T09:24:17,601][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered aggregation converter for MAX: org.opensearch.transport.grpc.proto.request.search.aggregation.metrics.MaxAggregationBuilderProtoConverter
+[2026-06-21T09:24:17,602][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered aggregation converter for TERMS_AGGREGATION: org.opensearch.transport.grpc.proto.request.search.aggregation.bucket.terms.TermsAggregationBuilderConverter
+[2026-06-21T09:24:17,602][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Set registry on 3 aggregation converter(s)
+[2026-06-21T09:24:17,602][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterRegistryImpl] [opensearch-cluster-master-0] Registered 3 built-in aggregation converter(s)
+[2026-06-21T09:24:17,603][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered aggregate converter for org.opensearch.search.aggregations.metrics.InternalMin: org.opensearch.transport.grpc.proto.response.search.aggregation.metrics.MinAggregateProtoConverter
+[2026-06-21T09:24:17,603][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered aggregate converter for org.opensearch.search.aggregations.metrics.InternalMax: org.opensearch.transport.grpc.proto.response.search.aggregation.metrics.MaxAggregateProtoConverter
+[2026-06-21T09:24:17,603][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.DoubleTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.DoubleTermsAggregateConverter
+[2026-06-21T09:24:17,604][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.LongTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.LongTermsAggregateConverter
+[2026-06-21T09:24:17,604][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.UnsignedLongTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.UnsignedLongTermsAggregateConverter
+[2026-06-21T09:24:17,604][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.StringTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.StringTermsAggregateConverter
+[2026-06-21T09:24:17,604][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.UnmappedTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.UnmappedTermsAggregateConverter
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-cluster-master-0] Set registry on 7 aggregate converter(s)
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-cluster-master-0] Injecting registry and registering 2 external QueryBuilderProtoConverter(s)
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-cluster-master-0] Processing external converter: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter (handles: KNN)
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-cluster-master-0] Injected registry into converter: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for KNN: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-cluster-master-0] Processing external converter: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter (handles: HYBRID)
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-cluster-master-0] Injected registry into converter: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Registered query converter for HYBRID: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-cluster-master-0] Successfully injected registry and registered all 2 external converters
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-cluster-master-0] Set registry on 26 converters
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-cluster-master-0] Updated registry on all converters to include external converters
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-cluster-master-0] No external AggregationBuilderProtoConverter(s) to register
+[2026-06-21T09:24:17,605][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-cluster-master-0] No external AggregateProtoConverter(s) to register
+[2026-06-21T09:24:18,227][WARN ][stderr                   ] [opensearch-cluster-master-0] SLF4J(W): No SLF4J providers were found.
+[2026-06-21T09:24:18,227][WARN ][stderr                   ] [opensearch-cluster-master-0] SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+[2026-06-21T09:24:18,228][WARN ][stderr                   ] [opensearch-cluster-master-0] SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-06-21T09:24:18,331][INFO ][o.o.l.b.LTRCircuitBreakerService] [opensearch-cluster-master-0] Registered memory breaker.
+[2026-06-21T09:24:18,413][INFO ][o.o.r.m.c.i.SdkClientFactory] [opensearch-cluster-master-0] Using local opensearch cluster as metadata store.
+[2026-06-21T09:24:19,424][INFO ][o.o.t.b.CircuitBreakerService] [opensearch-cluster-master-0] Registered memory breaker.
+[2026-06-21T09:24:20,627][INFO ][o.o.r.m.c.i.SdkClientFactory] [opensearch-cluster-master-0] Using local opensearch cluster as metadata store.
+[2026-06-21T09:24:21,302][INFO ][o.o.c.u.s.JobQueueAccountIdProvider] [opensearch-cluster-master-0] Discovered JobQueueAccountIdProvider: [plugin_setting]
+[2026-06-21T09:24:21,303][INFO ][o.o.c.u.s.JobQueueAccountIdProvider] [opensearch-cluster-master-0] Found JobQueueAccountIdProvider for type [plugin_setting]
+[2026-06-21T09:24:21,800][INFO ][o.o.s.e.ExperimentTaskManager] [opensearch-cluster-master-0] ExperimentTaskManager initialized with batch size 2 (processors: 1)
+[2026-06-21T09:24:21,904][INFO ][o.o.r.m.c.i.SdkClientFactory] [opensearch-cluster-master-0] Using local opensearch cluster as metadata store.
+[2026-06-21T09:24:23,014][WARN ][o.o.s.p.SQLPlugin        ] [opensearch-cluster-master-0] Master key is a required config for using create and update datasource APIs. Please set plugins.query.datasources.encryption.masterkey config in opensearch.yml in all the cluster nodes. More details can be found here: https://github.com/opensearch-project/sql/blob/main/docs/user/ppl/admin/datasources.rst#master-key-config-for-encrypting-credential-information
+[2026-06-21T09:24:24,346][INFO ][o.o.p.i.c.s.LocalIndexLifecycleManager] [opensearch-cluster-master-0] Setting Query Insights delete after to [7]
+[2026-06-21T09:24:24,915][INFO ][o.o.r.m.c.i.SdkClientFactory] [opensearch-cluster-master-0] Using local opensearch cluster as metadata store.
+[2026-06-21T09:24:25,120][INFO ][o.o.m.b.MLCircuitBreakerService] [opensearch-cluster-master-0] Registered ML memory breaker.
+[2026-06-21T09:24:25,121][INFO ][o.o.m.b.MLCircuitBreakerService] [opensearch-cluster-master-0] Registered ML disk breaker.
+[2026-06-21T09:24:25,121][INFO ][o.o.m.b.MLCircuitBreakerService] [opensearch-cluster-master-0] Registered ML native memory breaker.
+[2026-06-21T09:24:25,808][INFO ][o.r.Reflections          ] [opensearch-cluster-master-0] Reflections took 471 ms to scan 1 urls, producing 39 keys and 101 values 
+[2026-06-21T09:24:25,902][INFO ][o.r.Reflections          ] [opensearch-cluster-master-0] Reflections took 0 ms to scan 1 urls, producing 3 keys and 5 values 
+[2026-06-21T09:24:25,906][INFO ][o.r.Reflections          ] [opensearch-cluster-master-0] Reflections took 1 ms to scan 1 urls, producing 5 keys and 23 values 
+[2026-06-21T09:24:29,530][INFO ][o.o.t.NettyAllocator     ] [opensearch-cluster-master-0] creating NettyAllocator with the following configs: [name=unpooled, suggested_max_allocation_size=256kb, factors={opensearch.unsafe.use_unpooled_allocator=null, g1gc_enabled=true, g1gc_region_size=1mb, heap_size=512mb}]
+[2026-06-21T09:24:29,817][INFO ][o.o.d.DiscoveryModule    ] [opensearch-cluster-master-0] using discovery type [single-node] and seed hosts providers [settings]
+[2026-06-21T09:24:33,112][WARN ][o.o.g.DanglingIndicesState] [opensearch-cluster-master-0] gateway.auto_import_dangling_indices is disabled, dangling indices will not be automatically detected or imported and must be managed manually
+[2026-06-21T09:24:33,319][WARN ][o.o.m.a.p.TransportPredictionStreamTaskAction] [opensearch-cluster-master-0] StreamTransportService is not available.
+[2026-06-21T09:24:35,615][WARN ][o.o.m.a.e.TransportExecuteStreamTaskAction] [opensearch-cluster-master-0] StreamTransportService is not available.
+[2026-06-21T09:24:38,018][INFO ][o.o.p.h.c.PerformanceAnalyzerConfigAction] [opensearch-cluster-master-0] PerformanceAnalyzer Enabled: false
+[2026-06-21T09:24:38,221][INFO ][o.o.n.Node               ] [opensearch-cluster-master-0] initialized
+[2026-06-21T09:24:38,221][INFO ][o.o.n.Node               ] [opensearch-cluster-master-0] starting ...
+[2026-06-21T09:24:38,221][INFO ][o.o.a.s.MonitorJobPoller ] [opensearch-cluster-master-0] MonitorJobPoller disabled, not starting poll workers
+[2026-06-21T09:24:38,815][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [windows_logtype.json] log type
+[2026-06-21T09:24:38,815][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [waf_logtype.json] log type
+[2026-06-21T09:24:38,816][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [vpcflow_logtype.json] log type
+[2026-06-21T09:24:38,816][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [test_windows_logtype.json] log type
+[2026-06-21T09:24:38,816][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [s3_logtype.json] log type
+[2026-06-21T09:24:38,816][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [others_web_logtype.json] log type
+[2026-06-21T09:24:38,816][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [others_proxy_logtype.json] log type
+[2026-06-21T09:24:38,817][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [others_macos_logtype.json] log type
+[2026-06-21T09:24:38,817][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [others_compliance_logtype.json] log type
+[2026-06-21T09:24:38,817][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [others_cloud_logtype.json] log type
+[2026-06-21T09:24:38,817][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [others_apt_logtype.json] log type
+[2026-06-21T09:24:38,817][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [others_application_logtype.json] log type
+[2026-06-21T09:24:38,817][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [okta_logtype.json] log type
+[2026-06-21T09:24:38,817][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [network_logtype.json] log type
+[2026-06-21T09:24:38,817][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [netflow_logtype.json] log type
+[2026-06-21T09:24:38,818][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [m365_logtype.json] log type
+[2026-06-21T09:24:38,818][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [linux_logtype.json] log type
+[2026-06-21T09:24:38,818][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [gworkspace_logtype.json] log type
+[2026-06-21T09:24:38,818][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [github_logtype.json] log type
+[2026-06-21T09:24:38,818][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [dns_logtype.json] log type
+[2026-06-21T09:24:38,818][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [cloudtrail_logtype.json] log type
+[2026-06-21T09:24:38,818][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [azure_logtype.json] log type
+[2026-06-21T09:24:38,819][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [apache_access_logtype.json] log type
+[2026-06-21T09:24:38,819][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-cluster-master-0] Loaded [ad_ldap_logtype.json] log type
+[2026-06-21T09:24:39,713][INFO ][o.o.t.TransportService   ] [opensearch-cluster-master-0] publish_address {10.244.1.16:9300}, bound_addresses {[::]:9300}
+[2026-06-21T09:24:39,715][INFO ][o.o.t.TransportService   ] [opensearch-cluster-master-0] Remote clusters initialized successfully.
+[2026-06-21T09:24:40,906][INFO ][o.o.c.c.Coordinator      ] [opensearch-cluster-master-0] cluster UUID [ofLrNAQaSxS7kVNr9_LAfQ]
+[2026-06-21T09:24:41,123][INFO ][o.o.c.s.ClusterManagerService] [opensearch-cluster-master-0] Tasks batched with key: org.opensearch.cluster.coordination.JoinHelper, count:3 and sample tasks: elected-as-cluster-manager ([1] nodes joined)[{opensearch-cluster-master-0}{FU_GPCnOT7G-It5W92g2jw}{BMZe1dszQymRfs6Dr_yfFw}{10.244.1.16}{10.244.1.16:9300}{dimr}{shard_indexing_pressure_enabled=true} elect leader, _BECOME_CLUSTER_MANAGER_TASK_, _FINISH_ELECTION_], term: 14, version: 318, delta: cluster-manager node changed {previous [], current [{opensearch-cluster-master-0}{FU_GPCnOT7G-It5W92g2jw}{BMZe1dszQymRfs6Dr_yfFw}{10.244.1.16}{10.244.1.16:9300}{dimr}{shard_indexing_pressure_enabled=true}]}
+[2026-06-21T09:24:41,813][INFO ][o.o.c.s.ClusterApplierService] [opensearch-cluster-master-0] cluster-manager node changed {previous [], current [{opensearch-cluster-master-0}{FU_GPCnOT7G-It5W92g2jw}{BMZe1dszQymRfs6Dr_yfFw}{10.244.1.16}{10.244.1.16:9300}{dimr}{shard_indexing_pressure_enabled=true}]}, term: 14, version: 318, reason: Publication{term=14, version=318}
+[2026-06-21T09:24:41,911][INFO ][o.o.t.i.IndexManagement  ] [opensearch-cluster-master-0] Candidate custom result indices are empty.
+[2026-06-21T09:24:41,912][INFO ][o.o.t.i.IndexManagement  ] [opensearch-cluster-master-0] Candidate custom result indices are empty.
+[2026-06-21T09:24:41,912][INFO ][o.o.t.c.ClusterEventListener] [opensearch-cluster-master-0] Cluster is not recovered yet.
+[2026-06-21T09:24:42,301][INFO ][o.o.i.i.ManagedIndexCoordinator] [opensearch-cluster-master-0] Cache cluster manager node onClusterManager time: 1782033882300
+[2026-06-21T09:24:42,310][WARN ][o.o.p.c.s.h.ConfigOverridesClusterSettingHandler] [opensearch-cluster-master-0] Config override setting update called with empty string. Ignoring.
+[2026-06-21T09:24:42,401][INFO ][o.o.d.PeerFinder         ] [opensearch-cluster-master-0] setting findPeersInterval to [1s] as node commission status = [true] for local node [{opensearch-cluster-master-0}{FU_GPCnOT7G-It5W92g2jw}{BMZe1dszQymRfs6Dr_yfFw}{10.244.1.16}{10.244.1.16:9300}{dimr}{shard_indexing_pressure_enabled=true}]
+[2026-06-21T09:24:42,504][INFO ][o.o.h.AbstractHttpServerTransport] [opensearch-cluster-master-0] publish_address {10.244.1.16:9200}, bound_addresses {[::]:9200}
+[2026-06-21T09:24:42,505][INFO ][o.o.n.Node               ] [opensearch-cluster-master-0] started
+[2026-06-21T09:24:42,506][INFO ][o.o.s.OpenSearchSecurityPlugin] [opensearch-cluster-master-0] 0 OpenSearch Security modules loaded so far: []
+[2026-06-21T09:24:42,801][INFO ][o.o.t.c.HashRing         ] [opensearch-cluster-master-0] Node added: [FU_GPCnOT7G-It5W92g2jw]
+[2026-06-21T09:24:42,811][INFO ][o.o.t.c.HashRing         ] [opensearch-cluster-master-0] Add data node to version hash ring: FU_GPCnOT7G-It5W92g2jw
+[2026-06-21T09:24:42,903][INFO ][o.o.t.c.HashRing         ] [opensearch-cluster-master-0] All nodes with known version: {FU_GPCnOT7G-It5W92g2jw=ADNodeInfo{version=3.7.0, isEligibleDataNode=true}}
+[2026-06-21T09:24:42,904][INFO ][o.o.t.c.HashRing         ] [opensearch-cluster-master-0] Rebuild hash ring for realtime with cooldown, nodeChangeEvents size 0
+[2026-06-21T09:24:42,904][INFO ][o.o.t.c.HashRing         ] [opensearch-cluster-master-0] Build version hash ring successfully
+[2026-06-21T09:24:42,905][INFO ][o.o.t.c.ADDataMigrator   ] [opensearch-cluster-master-0] Start migrating AD data
+[2026-06-21T09:24:42,905][INFO ][o.o.t.c.ADDataMigrator   ] [opensearch-cluster-master-0] AD job index doesn't exist, no need to migrate
+[2026-06-21T09:24:42,905][INFO ][o.o.t.c.ClusterEventListener] [opensearch-cluster-master-0] Init version hash ring successfully
+[2026-06-21T09:24:43,206][INFO ][o.o.c.s.ClusterManagerTaskThrottler] [opensearch-cluster-master-0] Starting cluster manager throttling as all nodes are higher than or equal to 2.5.0
+[2026-06-21T09:24:43,207][INFO ][o.o.g.GatewayService     ] [opensearch-cluster-master-0] recovered [15] indices into cluster_state
+[2026-06-21T09:24:43,208][INFO ][o.o.s.l.LogTypeService   ] [opensearch-cluster-master-0] Loading builtin types!
+[2026-06-21T09:24:43,209][INFO ][o.o.s.l.LogTypeService   ] [opensearch-cluster-master-0] Indexing [432] fieldMappingDocs from logTypes: 24
+[2026-06-21T09:24:43,401][INFO ][o.o.s.l.LogTypeService   ] [opensearch-cluster-master-0] Loading builtin types!
+[2026-06-21T09:24:43,404][INFO ][o.o.s.l.LogTypeService   ] [opensearch-cluster-master-0] Indexing [432] fieldMappingDocs from logTypes: 24
+[2026-06-21T09:24:43,604][INFO ][o.o.s.l.LogTypeService   ] [opensearch-cluster-master-0] Loading builtin types!
+[2026-06-21T09:24:43,606][INFO ][o.o.s.l.LogTypeService   ] [opensearch-cluster-master-0] Indexing [432] fieldMappingDocs from logTypes: 24
+[2026-06-21T09:24:43,702][INFO ][o.o.s.i.DetectorIndexManagementService] [opensearch-cluster-master-0] info deleteOldIndices
+[2026-06-21T09:24:43,706][INFO ][o.o.s.i.DetectorIndexManagementService] [opensearch-cluster-master-0] No Old Correlation Indices to delete
+[2026-06-21T09:24:43,707][INFO ][o.o.s.i.DetectorIndexManagementService] [opensearch-cluster-master-0] info deleteOldIndices
+[2026-06-21T09:24:43,801][INFO ][o.o.s.i.DetectorIndexManagementService] [opensearch-cluster-master-0] No Old IOC Findings Indices to delete
+[2026-06-21T09:24:43,804][WARN ][o.o.s.SecurityAnalyticsPlugin] [opensearch-cluster-master-0] Failed to initialize LogType config index and builtin log types
+[2026-06-21T09:24:44,312][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .plugins-ml-config from [false] to [true]
+[2026-06-21T09:24:44,313][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index .plugins-ml-config.
+[2026-06-21T09:24:44,313][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index .plugins-ml-config with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:44,807][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[.plugins-ml-config/ovUFVI1-RKW_FZ8NNsOQFw]
+[2026-06-21T09:24:45,905][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .plugins-ml-config from [true] to [true]
+[2026-06-21T09:24:46,109][WARN ][r.suppressed             ] [opensearch-cluster-master-0] path: /.kibana/_count, params: {index=.kibana}
+Failed to execute phase [query], all shards failed
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onPhaseFailure(AbstractSearchAsyncAction.java:814)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.executeNextPhase(AbstractSearchAsyncAction.java:428)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onPhaseDone(AbstractSearchAsyncAction.java:854)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onShardFailure(AbstractSearchAsyncAction.java:581)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.lambda$performPhaseOnShard$0(AbstractSearchAsyncAction.java:290)
+	at org.opensearch.action.search.AbstractSearchAsyncAction$2.doRun(AbstractSearchAsyncAction.java:406)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at org.opensearch.threadpool.TaskAwareRunnable.doRun(TaskAwareRunnable.java:78)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at org.opensearch.common.util.concurrent.TimedRunnable.doRun(TimedRunnable.java:59)
+	at org.opensearch.common.util.concurrent.ThreadContext$ContextPreservingAbstractRunnable.doRun(ThreadContext.java:1011)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[2026-06-21T09:24:46,422][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index security-auditlog-2026.06.21 from [false] to [true]
+[2026-06-21T09:24:46,423][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index security-auditlog-2026.06.21.
+[2026-06-21T09:24:46,423][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index security-auditlog-2026.06.21 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:46,423][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[security-auditlog-2026.06.21/2GjGCIS_RDusredtkp-pRA]
+[2026-06-21T09:24:46,425][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index security-auditlog-2026.06.21 from [true] to [true]
+[2026-06-21T09:24:46,513][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .ql-datasources from [false] to [true]
+[2026-06-21T09:24:46,514][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index .ql-datasources.
+[2026-06-21T09:24:46,514][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index .ql-datasources with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:46,515][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[.ql-datasources/28_vAPPARfq2skwKcsxQRQ]
+[2026-06-21T09:24:46,516][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .ql-datasources from [true] to [true]
+[2026-06-21T09:24:46,518][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-06-21T09:24:46,518][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index .opendistro_security.
+[2026-06-21T09:24:46,518][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index .opendistro_security with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:46,518][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[.opendistro_security/RzNbVzsgSN2YqgcGn6HqeQ]
+[2026-06-21T09:24:46,601][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .opendistro_security from [true] to [true]
+[2026-06-21T09:24:48,806][WARN ][r.suppressed             ] [opensearch-cluster-master-0] path: /.kibana/_count, params: {index=.kibana}
+Failed to execute phase [query], all shards failed
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onPhaseFailure(AbstractSearchAsyncAction.java:814)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.executeNextPhase(AbstractSearchAsyncAction.java:428)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onPhaseDone(AbstractSearchAsyncAction.java:854)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onShardFailure(AbstractSearchAsyncAction.java:581)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.lambda$performPhaseOnShard$0(AbstractSearchAsyncAction.java:290)
+	at org.opensearch.action.search.AbstractSearchAsyncAction$2.doRun(AbstractSearchAsyncAction.java:406)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at org.opensearch.threadpool.TaskAwareRunnable.doRun(TaskAwareRunnable.java:78)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at org.opensearch.common.util.concurrent.TimedRunnable.doRun(TimedRunnable.java:59)
+	at org.opensearch.common.util.concurrent.ThreadContext$ContextPreservingAbstractRunnable.doRun(ThreadContext.java:1011)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[2026-06-21T09:24:49,712][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-service-2026-06-21 from [false] to [true]
+[2026-06-21T09:24:49,712][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index jaeger-main-jaeger-service-2026-06-21.
+[2026-06-21T09:24:49,712][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index jaeger-main-jaeger-service-2026-06-21 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:49,713][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[jaeger-main-jaeger-service-2026-06-21/indGQ_QaTvCxE5TOWMlLDQ]
+[2026-06-21T09:24:49,716][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-service-2026-06-21 from [true] to [true]
+[2026-06-21T09:24:49,720][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index top_queries-2026.06.21-14747 from [false] to [true]
+[2026-06-21T09:24:49,720][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index top_queries-2026.06.21-14747.
+[2026-06-21T09:24:49,720][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index top_queries-2026.06.21-14747 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:49,721][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[top_queries-2026.06.21-14747/CycHQroZTPiZ5MGgvf-bxg]
+[2026-06-21T09:24:49,722][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index top_queries-2026.06.21-14747 from [true] to [true]
+[2026-06-21T09:24:50,910][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-span-2026-06-21 from [false] to [true]
+[2026-06-21T09:24:50,910][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index jaeger-main-jaeger-span-2026-06-21.
+[2026-06-21T09:24:50,910][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index jaeger-main-jaeger-span-2026-06-21 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:50,912][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[jaeger-main-jaeger-span-2026-06-21/UKsdvcvUTOSYhYxNNq_17g]
+[2026-06-21T09:24:51,002][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-span-2026-06-21 from [true] to [true]
+[2026-06-21T09:24:51,406][WARN ][r.suppressed             ] [opensearch-cluster-master-0] path: /.kibana/_count, params: {index=.kibana}
+Failed to execute phase [query], all shards failed
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onPhaseFailure(AbstractSearchAsyncAction.java:814)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.executeNextPhase(AbstractSearchAsyncAction.java:428)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onPhaseDone(AbstractSearchAsyncAction.java:854)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onShardFailure(AbstractSearchAsyncAction.java:581)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.lambda$performPhaseOnShard$0(AbstractSearchAsyncAction.java:290)
+	at org.opensearch.action.search.AbstractSearchAsyncAction$2.doRun(AbstractSearchAsyncAction.java:406)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at org.opensearch.threadpool.TaskAwareRunnable.doRun(TaskAwareRunnable.java:78)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at org.opensearch.common.util.concurrent.TimedRunnable.doRun(TimedRunnable.java:59)
+	at org.opensearch.common.util.concurrent.ThreadContext$ContextPreservingAbstractRunnable.doRun(ThreadContext.java:1011)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[2026-06-21T09:24:52,312][INFO ][o.o.m.a.MLModelAutoReDeployer] [opensearch-cluster-master-0] Index not found, not performing auto reloading!
+[2026-06-21T09:24:52,313][INFO ][o.o.m.c.MLCommonsClusterManagerEventListener] [opensearch-cluster-master-0] Starting ML sync up job...
+[2026-06-21T09:24:52,911][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .kibana_2 from [false] to [true]
+[2026-06-21T09:24:52,911][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index .kibana_2.
+[2026-06-21T09:24:52,911][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index .kibana_2 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:52,913][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[.kibana_2/KdUasjugTICf9cBtNWGNvw]
+[2026-06-21T09:24:52,916][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .kibana_2 from [true] to [true]
+[2026-06-21T09:24:55,006][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-service-2026-06-20 from [false] to [true]
+[2026-06-21T09:24:55,006][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index jaeger-main-jaeger-service-2026-06-20.
+[2026-06-21T09:24:55,007][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index jaeger-main-jaeger-service-2026-06-20 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:55,009][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[jaeger-main-jaeger-service-2026-06-20/4BjRS-89SW6PDGmvvXEN5Q]
+[2026-06-21T09:24:55,099][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-service-2026-06-20 from [true] to [true]
+[2026-06-21T09:24:55,102][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .kibana_92668751_admin_1 from [false] to [true]
+[2026-06-21T09:24:55,102][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index .kibana_92668751_admin_1.
+[2026-06-21T09:24:55,102][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index .kibana_92668751_admin_1 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:55,104][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[.kibana_92668751_admin_1/FDrsplOoSdmQxoBcFcP4yA]
+[2026-06-21T09:24:55,107][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .kibana_92668751_admin_1 from [true] to [true]
+[2026-06-21T09:24:55,204][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .kibana_1 from [false] to [true]
+[2026-06-21T09:24:55,204][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index .kibana_1.
+[2026-06-21T09:24:55,204][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index .kibana_1 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:55,206][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[.kibana_1/dvv0jtKkTiGCdGIqcQb58g]
+[2026-06-21T09:24:55,210][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .kibana_1 from [true] to [true]
+[2026-06-21T09:24:56,711][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-span-2026-06-20 from [false] to [true]
+[2026-06-21T09:24:56,711][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index jaeger-main-jaeger-span-2026-06-20.
+[2026-06-21T09:24:56,711][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index jaeger-main-jaeger-span-2026-06-20 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:56,712][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[jaeger-main-jaeger-span-2026-06-20/e7jJ-6lDSo656BKPuLd2qA]
+[2026-06-21T09:24:56,713][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-span-2026-06-20 from [true] to [true]
+[2026-06-21T09:24:59,012][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .opensearch-sap-log-types-config from [false] to [true]
+[2026-06-21T09:24:59,013][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index .opensearch-sap-log-types-config.
+[2026-06-21T09:24:59,013][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index .opensearch-sap-log-types-config with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:59,014][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[.opensearch-sap-log-types-config/QXf4nKmWRdCKGnqBU2pbdw]
+[2026-06-21T09:24:59,017][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index .opensearch-sap-log-types-config from [true] to [true]
+[2026-06-21T09:24:59,104][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index top_queries-2026.06.20-14746 from [false] to [true]
+[2026-06-21T09:24:59,104][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index top_queries-2026.06.20-14746.
+[2026-06-21T09:24:59,104][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index top_queries-2026.06.20-14746 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:59,105][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[top_queries-2026.06.20-14746/O489lkkISr-3T1BZi6Bo_g]
+[2026-06-21T09:24:59,108][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index top_queries-2026.06.20-14746 from [true] to [true]
+[2026-06-21T09:24:59,200][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index security-auditlog-2026.06.20 from [false] to [true]
+[2026-06-21T09:24:59,201][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index security-auditlog-2026.06.20.
+[2026-06-21T09:24:59,201][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index security-auditlog-2026.06.20 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:24:59,203][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[security-auditlog-2026.06.20/eDfcXXwjQQi6vNnNB12pQw]
+[2026-06-21T09:24:59,206][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index security-auditlog-2026.06.20 from [true] to [true]
+[2026-06-21T09:25:00,113][INFO ][o.o.c.r.a.AllocationService] [opensearch-cluster-master-0] Cluster health status changed from [RED] to [YELLOW] (reason: [shards started [[top_queries-2026.06.20-14746][0], [security-auditlog-2026.06.20][0]]]).
+[2026-06-21T09:25:00,808][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index DoYWHP8MReOIEePzNZsc2A from [false] to [true]
+[2026-06-21T09:25:00,808][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index DoYWHP8MReOIEePzNZsc2A.
+[2026-06-21T09:25:00,808][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index DoYWHP8MReOIEePzNZsc2A with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:25:00,809][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[DoYWHP8MReOIEePzNZsc2A/2wmBnJT5SfSttWck0q7WVQ]
+[2026-06-21T09:25:00,810][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index DoYWHP8MReOIEePzNZsc2A from [true] to [true]
+[2026-06-21T09:25:00,817][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index ZXFgwQtJR42cRWB_42MucA from [false] to [true]
+[2026-06-21T09:25:00,817][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index ZXFgwQtJR42cRWB_42MucA.
+[2026-06-21T09:25:00,817][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index ZXFgwQtJR42cRWB_42MucA with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:25:00,817][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[ZXFgwQtJR42cRWB_42MucA/WzA8cNcsSSmNLErP0iNxpg]
+[2026-06-21T09:25:00,900][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index ZXFgwQtJR42cRWB_42MucA from [true] to [true]
+[2026-06-21T09:25:00,911][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index snYhIheVS2Kd_fFqUDgsrg from [false] to [true]
+[2026-06-21T09:25:00,912][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index snYhIheVS2Kd_fFqUDgsrg.
+[2026-06-21T09:25:00,912][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index snYhIheVS2Kd_fFqUDgsrg with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:25:00,912][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[snYhIheVS2Kd_fFqUDgsrg/fZOdJGsGQ_qyjsRCIu87pQ]
+[2026-06-21T09:25:00,913][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index snYhIheVS2Kd_fFqUDgsrg from [true] to [true]
+[2026-06-21T09:25:01,000][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jM7qitYfRbW24uvjtacDHg from [false] to [true]
+[2026-06-21T09:25:01,001][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index jM7qitYfRbW24uvjtacDHg.
+[2026-06-21T09:25:01,001][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index jM7qitYfRbW24uvjtacDHg with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:25:01,001][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[jM7qitYfRbW24uvjtacDHg/6lc55jAvRXe9av21fd8KwQ]
+[2026-06-21T09:25:01,002][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jM7qitYfRbW24uvjtacDHg from [true] to [true]
+[2026-06-21T09:25:02,404][INFO ][o.o.m.e.i.MLIndicesHandler] [opensearch-cluster-master-0] Using initIndexWithoutThreadContext method to create index: .plugins-ml-config
+[2026-06-21T09:25:02,507][INFO ][o.o.m.c.MLSyncUpCron     ] [opensearch-cluster-master-0] ML configuration already initialized, no action needed
+[2026-06-21T09:26:10,613][WARN ][r.suppressed             ] [opensearch-cluster-master-0] path: /jaeger-main-jaeger-span-2026-06-20/_search, params: {rest_total_hits_as_int=true, ignore_unavailable=true, index=jaeger-main-jaeger-span-2026-06-20}
+Failed to execute phase [query], all shards failed; shardFailures {[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-span-2026-06-20][0]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled task with reason: channel closed]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-span-2026-06-20][1]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled task with reason: channel closed]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-span-2026-06-20][2]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled task with reason: channel closed]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-span-2026-06-20][3]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled task with reason: channel closed]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-span-2026-06-20][4]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled task with reason: channel closed]; }
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onPhaseFailure(AbstractSearchAsyncAction.java:814)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.executeNextPhase(AbstractSearchAsyncAction.java:428)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onPhaseDone(AbstractSearchAsyncAction.java:854)
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onShardFailure(AbstractSearchAsyncAction.java:581)
+	at org.opensearch.action.search.AbstractSearchAsyncAction$1.onFailure(AbstractSearchAsyncAction.java:376)
+	at org.opensearch.action.search.SearchExecutionStatsCollector.onFailure(SearchExecutionStatsCollector.java:104)
+	at org.opensearch.action.ActionListenerResponseHandler.handleException(ActionListenerResponseHandler.java:75)
+	at org.opensearch.action.search.SearchTransportService$ConnectionCountingHandler.handleException(SearchTransportService.java:760)
+	at org.opensearch.transport.TransportService$9.handleException(TransportService.java:1831)
+	at org.opensearch.transport.TransportService$ContextRestoreResponseHandler.handleException(TransportService.java:1607)
+	at org.opensearch.transport.TransportService$DirectResponseChannel.processException(TransportService.java:1726)
+	at org.opensearch.transport.TransportService$DirectResponseChannel.sendResponse(TransportService.java:1700)
+	at org.opensearch.transport.TaskTransportChannel.sendResponse(TaskTransportChannel.java:95)
+	at org.opensearch.transport.TransportChannel.sendErrorResponse(TransportChannel.java:102)
+	at org.opensearch.action.support.ChannelActionListener.onFailure(ChannelActionListener.java:70)
+	at org.opensearch.action.ActionRunnable.onFailure(ActionRunnable.java:104)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:54)
+	at org.opensearch.threadpool.TaskAwareRunnable.doRun(TaskAwareRunnable.java:78)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at org.opensearch.common.util.concurrent.TimedRunnable.doRun(TimedRunnable.java:59)
+	at org.opensearch.common.util.concurrent.ThreadContext$ContextPreservingAbstractRunnable.doRun(ThreadContext.java:1011)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: TaskCancelledException[cancelled task with reason: channel closed]
+	at org.opensearch.search.query.QueryPhase.lambda$preProcess$0(QueryPhase.java:121)
+	at org.opensearch.search.internal.ContextIndexSearcher$MutableQueryTimeout.checkCancelled(ContextIndexSearcher.java:651)
+	at org.opensearch.search.internal.ExitableDirectoryReader$ExitablePointValues.<init>(ExitableDirectoryReader.java:352)
+	at org.opensearch.search.internal.ExitableDirectoryReader$ExitableLeafReader.getPointValues(ExitableDirectoryReader.java:120)
+	at org.apache.lucene.search.PointRangeQuery.rewrite(PointRangeQuery.java:543)
+	at org.apache.lucene.search.IndexOrDocValuesQuery.rewrite(IndexOrDocValuesQuery.java:114)
+	at org.opensearch.search.approximate.ApproximateScoreQuery.rewrite(ApproximateScoreQuery.java:49)
+	at org.apache.lucene.search.BooleanQuery.rewrite(BooleanQuery.java:316)
+	at org.apache.lucene.search.IndexSearcher.rewrite(IndexSearcher.java:874)
+	at org.opensearch.search.internal.ContextIndexSearcher.rewrite(ContextIndexSearcher.java:222)
+	at org.opensearch.search.DefaultSearchContext.preProcess(DefaultSearchContext.java:458)
+	at org.opensearch.search.query.QueryPhase.preProcess(QueryPhase.java:128)
+	at org.opensearch.search.SearchService.createContext(SearchService.java:1326)
+	at org.opensearch.search.SearchService.executeQueryPhase(SearchService.java:880)
+	at org.opensearch.search.SearchService$2.lambda$onResponse$0(SearchService.java:846)
+	at org.opensearch.action.ActionRunnable.lambda$supply$0(ActionRunnable.java:74)
+	at org.opensearch.action.ActionRunnable$2.doRun(ActionRunnable.java:89)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	... 8 more
+[2026-06-21T09:26:12,707][WARN ][r.suppressed             ] [opensearch-cluster-master-0] path: /jaeger-main-jaeger-service-2026-06-21%2Cjaeger-main-jaeger-service-2026-06-20%2Cjaeger-main-jaeger-service-2026-06-19%2Cjaeger-main-jaeger-service-2026-06-18/_search, params: {rest_total_hits_as_int=true, ignore_unavailable=true, index=jaeger-main-jaeger-service-2026-06-21,jaeger-main-jaeger-service-2026-06-20,jaeger-main-jaeger-service-2026-06-19,jaeger-main-jaeger-service-2026-06-18}
+Failed to execute phase [fetch], ; shardFailures {[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-21][1]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled while creating aggregators]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-21][2]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled while creating aggregators]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-20][3]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled while creating aggregators]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-21][3]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled while creating aggregators]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-20][4]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled while creating aggregators]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-21][4]: TransportException[failure to send]; nested: TaskCancelledException[The parent task was cancelled, shouldn't start any child tasks, channel closed]; }
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onPhaseFailure(AbstractSearchAsyncAction.java:814)
+	at org.opensearch.action.search.FetchSearchPhase$1.onFailure(FetchSearchPhase.java:127)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:54)
+	at org.opensearch.threadpool.TaskAwareRunnable.doRun(TaskAwareRunnable.java:78)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at org.opensearch.common.util.concurrent.TimedRunnable.doRun(TimedRunnable.java:59)
+	at org.opensearch.common.util.concurrent.ThreadContext$ContextPreservingAbstractRunnable.doRun(ThreadContext.java:1011)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: TaskCancelledException[request has been terminated]
+	at org.opensearch.action.search.QueryPhaseResultConsumer.checkCancellation(QueryPhaseResultConsumer.java:285)
+	at org.opensearch.action.search.QueryPhaseResultConsumer.reduce(QueryPhaseResultConsumer.java:172)
+	at org.opensearch.action.search.FetchSearchPhase.innerRun(FetchSearchPhase.java:136)
+	at org.opensearch.action.search.FetchSearchPhase$1.doRun(FetchSearchPhase.java:122)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	... 8 more
+[2026-06-21T09:26:12,801][WARN ][r.suppressed             ] [opensearch-cluster-master-0] path: /jaeger-main-jaeger-service-2026-06-21%2Cjaeger-main-jaeger-service-2026-06-20%2Cjaeger-main-jaeger-service-2026-06-19%2Cjaeger-main-jaeger-service-2026-06-18/_search, params: {rest_total_hits_as_int=true, ignore_unavailable=true, index=jaeger-main-jaeger-service-2026-06-21,jaeger-main-jaeger-service-2026-06-20,jaeger-main-jaeger-service-2026-06-19,jaeger-main-jaeger-service-2026-06-18}
+Failed to execute phase [fetch], ; shardFailures {[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-21][1]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled while creating aggregators]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-21][2]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled while creating aggregators]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-20][3]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled while creating aggregators]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-21][3]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled while creating aggregators]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-20][4]: RemoteTransportException[[opensearch-cluster-master-0][10.244.1.16:9300][indices:data/read/search[phase/query]]]; nested: TaskCancelledException[cancelled while creating aggregators]; }{[FU_GPCnOT7G-It5W92g2jw][jaeger-main-jaeger-service-2026-06-21][4]: TransportException[failure to send]; nested: TaskCancelledException[The parent task was cancelled, shouldn't start any child tasks, channel closed]; }
+	at org.opensearch.action.search.AbstractSearchAsyncAction.onPhaseFailure(AbstractSearchAsyncAction.java:814)
+	at org.opensearch.action.search.FetchSearchPhase$1.onFailure(FetchSearchPhase.java:127)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:54)
+	at org.opensearch.threadpool.TaskAwareRunnable.doRun(TaskAwareRunnable.java:78)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at org.opensearch.common.util.concurrent.TimedRunnable.doRun(TimedRunnable.java:59)
+	at org.opensearch.common.util.concurrent.ThreadContext$ContextPreservingAbstractRunnable.doRun(ThreadContext.java:1011)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: TaskCancelledException[request has been terminated]
+	at org.opensearch.action.search.QueryPhaseResultConsumer.checkCancellation(QueryPhaseResultConsumer.java:285)
+	at org.opensearch.action.search.QueryPhaseResultConsumer.reduce(QueryPhaseResultConsumer.java:172)
+	at org.opensearch.action.search.FetchSearchPhase.innerRun(FetchSearchPhase.java:136)
+	at org.opensearch.action.search.FetchSearchPhase$1.doRun(FetchSearchPhase.java:122)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	... 8 more
+[2026-06-21T09:29:40,909][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T09:29:42,305][INFO ][o.o.i.i.PluginVersionSweepCoordinator] [opensearch-cluster-master-0] Canceling sweep ism plugin version job
+[2026-06-21T09:34:40,910][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T09:39:40,912][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T09:39:42,300][INFO ][o.o.s.s.c.FlintStreamingJobHouseKeeperTask] [opensearch-cluster-master-0] Starting housekeeping task for auto refresh streaming jobs.
+[2026-06-21T09:39:42,306][INFO ][o.o.s.s.c.FlintStreamingJobHouseKeeperTask] [opensearch-cluster-master-0] Finished housekeeping task for auto refresh streaming jobs.
+[2026-06-21T09:44:40,913][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T09:44:57,285][DEPRECATION][o.o.d.c.m.IndexNameExpressionResolver] [opensearch-cluster-master-0] this request accesses system indices: [.opendistro_security], but in a future major version, direct access to system indices will be prevented by default
+[2026-06-21T09:44:57,285][DEPRECATION][o.o.d.c.m.IndexNameExpressionResolver] [opensearch-cluster-master-0] this request accesses system indices: [.plugins-ml-config], but in a future major version, direct access to system indices will be prevented by default
+[2026-06-21T09:44:57,285][DEPRECATION][o.o.d.c.m.IndexNameExpressionResolver] [opensearch-cluster-master-0] this request accesses system indices: [.ql-datasources], but in a future major version, direct access to system indices will be prevented by default
+[2026-06-21T09:44:57,381][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-dependencies-2026-06-21 from [false] to [true]
+[2026-06-21T09:44:57,381][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index jaeger-main-jaeger-dependencies-2026-06-21.
+[2026-06-21T09:44:57,381][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index jaeger-main-jaeger-dependencies-2026-06-21 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:44:57,382][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[jaeger-main-jaeger-dependencies-2026-06-21/H2kLxbGTRzu0ID-gKo7jWQ]
+[2026-06-21T09:44:57,384][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-dependencies-2026-06-21 from [true] to [true]
+[2026-06-21T09:44:57,386][INFO ][o.o.c.m.MetadataCreateIndexService] [opensearch-cluster-master-0] [jaeger-main-jaeger-dependencies-2026-06-21] creating index, cause [api], templates [], shards [1]/[1]
+[2026-06-21T09:44:57,410][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-dependencies-2026-06-21 from [false] to [true]
+[2026-06-21T09:44:57,410][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index jaeger-main-jaeger-dependencies-2026-06-21.
+[2026-06-21T09:44:57,410][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index jaeger-main-jaeger-dependencies-2026-06-21 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:44:57,410][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[jaeger-main-jaeger-dependencies-2026-06-21/H2kLxbGTRzu0ID-gKo7jWQ]
+[2026-06-21T09:44:57,412][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-dependencies-2026-06-21 from [true] to [true]
+[2026-06-21T09:44:57,713][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index jaeger-main-jaeger-dependencies-2026-06-21 from [false] to [true]
+[2026-06-21T09:44:57,714][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index jaeger-main-jaeger-dependencies-2026-06-21.
+[2026-06-21T09:44:57,714][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index jaeger-main-jaeger-dependencies-2026-06-21 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:44:57,715][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[jaeger-main-jaeger-dependencies-2026-06-21/H2kLxbGTRzu0ID-gKo7jWQ]
+[2026-06-21T09:44:57,802][INFO ][o.o.c.m.MetadataMappingService] [opensearch-cluster-master-0] [jaeger-main-jaeger-dependencies-2026-06-21/H2kLxbGTRzu0ID-gKo7jWQ] create_mapping
+[2026-06-21T09:45:04,831][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index top_queries-2026.06.21-14747 from [false] to [true]
+[2026-06-21T09:45:04,831][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index top_queries-2026.06.21-14747.
+[2026-06-21T09:45:04,831][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index top_queries-2026.06.21-14747 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:45:04,832][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[top_queries-2026.06.21-14747/CycHQroZTPiZ5MGgvf-bxg]
+[2026-06-21T09:45:04,835][INFO ][o.o.c.m.MetadataMappingService] [opensearch-cluster-master-0] [top_queries-2026.06.21-14747/CycHQroZTPiZ5MGgvf-bxg] update_mapping [_doc]
+[2026-06-21T09:45:05,014][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index top_queries-2026.06.21-14747 from [false] to [true]
+[2026-06-21T09:45:05,014][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index top_queries-2026.06.21-14747.
+[2026-06-21T09:45:05,014][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index top_queries-2026.06.21-14747 with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T09:45:05,015][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[top_queries-2026.06.21-14747/CycHQroZTPiZ5MGgvf-bxg]
+[2026-06-21T09:49:40,914][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T09:54:40,915][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T09:54:42,306][INFO ][o.o.s.s.c.FlintStreamingJobHouseKeeperTask] [opensearch-cluster-master-0] Starting housekeeping task for auto refresh streaming jobs.
+[2026-06-21T09:54:42,308][INFO ][o.o.s.s.c.FlintStreamingJobHouseKeeperTask] [opensearch-cluster-master-0] Finished housekeeping task for auto refresh streaming jobs.
+[2026-06-21T09:59:40,917][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T10:00:43,897][DEPRECATION][o.o.d.c.m.IndexNameExpressionResolver] [opensearch-cluster-master-0] this request accesses system indices: [.opendistro_security], but in a future major version, direct access to system indices will be prevented by default
+[2026-06-21T10:00:43,897][DEPRECATION][o.o.d.c.m.IndexNameExpressionResolver] [opensearch-cluster-master-0] this request accesses system indices: [.plugins-ml-config], but in a future major version, direct access to system indices will be prevented by default
+[2026-06-21T10:00:43,897][DEPRECATION][o.o.d.c.m.IndexNameExpressionResolver] [opensearch-cluster-master-0] this request accesses system indices: [.ql-datasources], but in a future major version, direct access to system indices will be prevented by default
+[2026-06-21T10:04:40,918][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T10:09:40,920][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T10:09:42,308][INFO ][o.o.s.s.c.FlintStreamingJobHouseKeeperTask] [opensearch-cluster-master-0] Starting housekeeping task for auto refresh streaming jobs.
+[2026-06-21T10:09:42,310][INFO ][o.o.s.s.c.FlintStreamingJobHouseKeeperTask] [opensearch-cluster-master-0] Finished housekeeping task for auto refresh streaming jobs.
+[2026-06-21T10:14:40,921][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T10:19:40,923][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T10:24:40,925][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T10:24:41,916][INFO ][o.o.t.t.CronTransportAction] [opensearch-cluster-master-0] Start running hourly cron.
+[2026-06-21T10:24:41,927][INFO ][o.o.a.t.ADTaskManager    ] [opensearch-cluster-master-0] Start to maintain running historical tasks
+[2026-06-21T10:24:41,929][INFO ][o.o.t.c.HourlyCron       ] [opensearch-cluster-master-0] Hourly maintenance succeeds
+[2026-06-21T10:24:42,310][INFO ][o.o.s.s.c.FlintStreamingJobHouseKeeperTask] [opensearch-cluster-master-0] Starting housekeeping task for auto refresh streaming jobs.
+[2026-06-21T10:24:42,311][INFO ][o.o.s.s.c.FlintStreamingJobHouseKeeperTask] [opensearch-cluster-master-0] Finished housekeeping task for auto refresh streaming jobs.
+[2026-06-21T10:29:40,926][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T10:34:40,928][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T10:35:16,404][INFO ][o.o.s.t.SecureTransportAction] [opensearch-cluster-master-0] User and roles string from thread context: null
+[2026-06-21T10:35:16,406][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Searching [.opendistro-alerting-alert*]
+[2026-06-21T10:35:16,410][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Search returned 0 hits hits
+[2026-06-21T10:35:16,531][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Searching [.opendistro-alerting-alert*]
+[2026-06-21T10:35:16,601][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Search returned 0 hits hits
+[2026-06-21T10:35:16,726][INFO ][o.o.s.t.SecureTransportAction] [opensearch-cluster-master-0] User and roles string from thread context: null
+[2026-06-21T10:35:20,394][DEPRECATION][o.o.d.s.f.s.FetchSourceContext] [opensearch-cluster-master-0] Expected at least one value for an array of [excludes]
+[2026-06-21T10:35:20,394][DEPRECATION][o.o.d.s.f.s.FetchSourceContext] [opensearch-cluster-master-0] An empty object was provided as [_source]. Provide at least one of [includes] or [excludes] or use `_source: true` to fetch the entire source.
+[2026-06-21T10:36:37,906][INFO ][o.o.s.t.SecureTransportAction] [opensearch-cluster-master-0] User and roles string from thread context: null
+[2026-06-21T10:36:37,906][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Searching [.opendistro-alerting-alert*]
+[2026-06-21T10:36:37,908][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Search returned 0 hits hits
+[2026-06-21T10:36:38,001][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Searching [.opendistro-alerting-alert*]
+[2026-06-21T10:36:38,003][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Search returned 0 hits hits
+[2026-06-21T10:36:38,037][INFO ][o.o.s.t.SecureTransportAction] [opensearch-cluster-master-0] User and roles string from thread context: null
+[2026-06-21T10:37:01,377][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Searching [.opendistro-alerting-alert*]
+[2026-06-21T10:37:01,377][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Search returned 0 hits hits
+[2026-06-21T10:37:01,379][INFO ][o.o.s.t.SecureTransportAction] [opensearch-cluster-master-0] User and roles string from thread context: null
+[2026-06-21T10:37:01,411][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Searching [.opendistro-alerting-alert*]
+[2026-06-21T10:37:01,411][INFO ][o.o.r.m.c.i.LocalClusterIndicesClient] [opensearch-cluster-master-0] Search returned 0 hits hits
+[2026-06-21T10:37:01,418][INFO ][o.o.s.t.SecureTransportAction] [opensearch-cluster-master-0] User and roles string from thread context: null
+[2026-06-21T10:37:05,616][DEPRECATION][o.o.d.s.f.s.FetchSourceContext] [opensearch-cluster-master-0] Expected at least one value for an array of [excludes]
+[2026-06-21T10:37:05,616][DEPRECATION][o.o.d.s.f.s.FetchSourceContext] [opensearch-cluster-master-0] An empty object was provided as [_source]. Provide at least one of [includes] or [excludes] or use `_source: true` to fetch the entire source.
+[2026-06-21T10:37:08,724][DEPRECATION][o.o.d.s.f.s.FetchSourceContext] [opensearch-cluster-master-0] Expected at least one value for an array of [excludes]
+[2026-06-21T10:37:08,724][DEPRECATION][o.o.d.s.f.s.FetchSourceContext] [opensearch-cluster-master-0] An empty object was provided as [_source]. Provide at least one of [includes] or [excludes] or use `_source: true` to fetch the entire source.
+[2026-06-21T10:37:08,838][DEPRECATION][o.o.d.s.f.s.FetchSourceContext] [opensearch-cluster-master-0] Expected at least one value for an array of [excludes]
+[2026-06-21T10:37:08,838][DEPRECATION][o.o.d.s.f.s.FetchSourceContext] [opensearch-cluster-master-0] An empty object was provided as [_source]. Provide at least one of [includes] or [excludes] or use `_source: true` to fetch the entire source.
+[2026-06-21T10:37:22,948][DEPRECATION][o.o.d.s.f.s.FetchSourceContext] [opensearch-cluster-master-0] Expected at least one value for an array of [excludes]
+[2026-06-21T10:37:22,948][DEPRECATION][o.o.d.s.f.s.FetchSourceContext] [opensearch-cluster-master-0] An empty object was provided as [_source]. Provide at least one of [includes] or [excludes] or use `_source: true` to fetch the entire source.
+[2026-06-21T10:39:40,930][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T10:39:42,311][INFO ][o.o.s.s.c.FlintStreamingJobHouseKeeperTask] [opensearch-cluster-master-0] Starting housekeeping task for auto refresh streaming jobs.
+[2026-06-21T10:39:42,312][INFO ][o.o.s.s.c.FlintStreamingJobHouseKeeperTask] [opensearch-cluster-master-0] Finished housekeeping task for auto refresh streaming jobs.
+[2026-06-21T10:44:40,931][INFO ][o.o.j.s.JobSweeper       ] [opensearch-cluster-master-0] Running full sweep
+[2026-06-21T10:48:04,079][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index EdOAYJH9QJSx0B8dz4gzSg from [false] to [true]
+[2026-06-21T10:48:04,080][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index EdOAYJH9QJSx0B8dz4gzSg.
+[2026-06-21T10:48:04,080][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index EdOAYJH9QJSx0B8dz4gzSg with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T10:48:04,081][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[EdOAYJH9QJSx0B8dz4gzSg/HfoHsjX3R1KHu9-Or50ZkQ]
+[2026-06-21T10:48:04,084][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index EdOAYJH9QJSx0B8dz4gzSg from [true] to [true]
+[2026-06-21T10:48:04,093][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index O-BGtSQ5RryJBTYzEoK8LQ from [false] to [true]
+[2026-06-21T10:48:04,093][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index O-BGtSQ5RryJBTYzEoK8LQ.
+[2026-06-21T10:48:04,093][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index O-BGtSQ5RryJBTYzEoK8LQ with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T10:48:04,093][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[O-BGtSQ5RryJBTYzEoK8LQ/VXKnEKuoRNeebrXmW07A9A]
+[2026-06-21T10:48:04,094][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index O-BGtSQ5RryJBTYzEoK8LQ from [true] to [true]
+[2026-06-21T10:48:04,107][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index -i0EQybrQlqXGc5MfONCQg from [false] to [true]
+[2026-06-21T10:48:04,108][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index -i0EQybrQlqXGc5MfONCQg.
+[2026-06-21T10:48:04,108][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index -i0EQybrQlqXGc5MfONCQg with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T10:48:04,108][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[-i0EQybrQlqXGc5MfONCQg/D0DUhZBiTkuG-gukUHpbOw]
+[2026-06-21T10:48:04,109][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index -i0EQybrQlqXGc5MfONCQg from [true] to [true]
+[2026-06-21T10:48:04,113][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index 4EZ2FkVeRA2bckgp38AY9A from [false] to [true]
+[2026-06-21T10:48:04,113][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating maxThreadCount from [0] to [1] and maxMergeCount from [0] to [6] for index 4EZ2FkVeRA2bckgp38AY9A.
+[2026-06-21T10:48:04,113][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Initialized index 4EZ2FkVeRA2bckgp38AY9A with maxMergeCount=6, maxThreadCount=1, autoThrottleEnabled=true
+[2026-06-21T10:48:04,113][INFO ][o.o.p.PluginsService     ] [opensearch-cluster-master-0] PluginService:onIndexModule index:[4EZ2FkVeRA2bckgp38AY9A/pRnx1zQ6QMmUOU3ADHFwyA]
+[2026-06-21T10:48:04,114][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-cluster-master-0] Updating autoThrottle for index 4EZ2FkVeRA2bckgp38AY9A from [true] to [true]
