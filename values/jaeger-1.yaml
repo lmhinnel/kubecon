@@ -1,0 +1,135 @@
+uiconfig:
+  dependencies:
+    dagMaxNumServices: 200
+    menuEnabled: true
+  monitor:
+    menuEnabled: true
+  archiveEnabled: true
+  criticalPathEnabled: true
+  themes:
+    enabled: true
+
+userconfig:
+  extensions:
+    healthcheckv2:
+      use_v2: true
+      http:
+        endpoint: 0.0.0.0:13133
+    jaeger_storage:
+      backends:
+        primary_store_elasticsearch:
+          elasticsearch:
+            server_urls:
+              - http://admin:StrongPassword!123@opensearch-cluster-master-headless.opensearch.svc.cluster.local:9200
+            tls:
+              insecure_skip_verify: true
+            indices:
+              index_prefix: "tenant-1"
+              spans:
+                date_layout: "2006-01-02"
+                rollover_frequency: "day"
+                shards: 5
+                replicas: 0
+              services:
+                date_layout: "2006-01-02"
+                rollover_frequency: "day"
+                shards: 5
+                replicas: 0
+              dependencies:
+                date_layout: "2006-01-02"
+                rollover_frequency: "day"
+                shards: 5
+                replicas: 0
+              sampling:
+                date_layout: "2006-01-02"
+                rollover_frequency: "day"
+                shards: 5
+                replicas: 0
+        archive_store_elasticsearch:
+          elasticsearch:
+            server_urls:
+              - http://admin:StrongPassword!123@opensearch-cluster-master-headless.opensearch.svc.cluster.local:9200
+            tls:
+              insecure_skip_verify: true
+
+    jaeger_query:
+      storage:
+        traces: primary_store_elasticsearch
+        traces_archive: archive_store_elasticsearch
+
+  exporters:
+    jaeger_storage_exporter:
+      trace_storage: primary_store_elasticsearch
+
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+
+  processors:
+    batch: {}
+
+  service:
+    extensions:
+      - healthcheckv2
+      - jaeger_storage
+      - jaeger_query
+
+    pipelines:
+      traces:
+        receivers: [otlp]
+        processors: [batch]
+        exporters:
+          - jaeger_storage_exporter
+
+storage:
+  type: elasticsearch
+  elasticsearch:
+    url: http://opensearch-cluster-master-headless.opensearch.svc.cluster.local:9200
+
+spark:
+  enabled: true
+  schedule: "0 * * * *"
+  image:
+    repository: ghcr.io/jaegertracing/spark-dependencies/spark-dependencies
+    tag: v0.7.2-opensearch
+  podSecurityContext:
+    runAsUser: 1000
+  resources:
+    requests:
+      cpu: 256m
+      memory: 512Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
+  extraEnv:
+    - name: JAVA_OPTS
+      value: "-Xms512m -Xmx512m"
+    - name: OS_NODES
+      value: http://opensearch-cluster-master-headless.opensearch.svc.cluster.local:9200
+    - name: OS_NODES_WAN_ONLY
+      value: "true"
+    - name: OS_INDEX_PREFIX
+      value: tenant-1
+    - name: OS_USERNAME
+      value: admin
+    - name: OS_PASSWORD
+      value: "StrongPassword!123"
+
+jaeger:
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    hosts:
+      - jaeger-tenant-1.local
+    pathType: Prefix
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi

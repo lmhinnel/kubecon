@@ -1,0 +1,65 @@
+uiconfig:
+  dependencies:
+    dagMaxNumServices: 200
+    menuEnabled: true
+  monitor:
+    menuEnabled: false
+  criticalPathEnabled: true
+  themes:
+    enabled: true
+
+userconfig:
+  extensions:
+    healthcheckv2:
+      use_v2: true
+      http:
+        endpoint: 0.0.0.0:13133
+    jaeger_storage:
+      backends:
+        main_store:
+          badger:
+            ephemeral: true
+    jaeger_query:
+      storage:
+        traces: main_store
+
+  exporters:
+    jaeger_storage_exporter:
+      trace_storage: main_store
+
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+
+  processors:
+    batch: {}
+
+  service:
+    extensions:
+      - healthcheckv2
+      - jaeger_storage
+      - jaeger_query
+    pipelines:
+      traces:
+        receivers: [otlp]
+        processors: [batch]
+        exporters: [jaeger_storage_exporter]
+
+jaeger:
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    hosts:
+      - jaeger-tenant-1-native.local
+    pathType: Prefix
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi

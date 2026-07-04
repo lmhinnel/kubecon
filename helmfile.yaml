@@ -25,34 +25,10 @@ releases:
   values:
     - ./values/ingress-nginx.yaml
 
-- name: hotrod
-  namespace: jaeger-system
-  chart: ./charts/hotrod
-  needs:
-    - ingress-nginx/ingress-nginx
+# FLOW: hotrod -> otelcol -> victoriatraces -> jaeger-ui
+#                         -> os + jaeger (included ui)
 
-- name: opensearch
-  namespace: opensearch
-  chart: opensearch/opensearch
-  version: 3.7.0
-  values:
-    - ./values/opensearch.yaml
-
-- name: opensearch-dashboards
-  namespace: opensearch
-  chart: opensearch/opensearch-dashboards
-  version: 3.7.0
-  needs:
-    - opensearch/opensearch
-    - ingress-nginx/ingress-nginx
-  values:
-    - ./values/opensearch-dashboards.yaml
-  hooks:
-  - events: ["postsync"]
-    showlogs: true
-    command: kubectl
-    args: ["apply", "-f", "./values/opensearch-dashboards-ingress.yaml"]
-
+# victoria-traces
 - name: vm-operator
   namespace: monitoring
   chart: vm/victoria-metrics-operator
@@ -67,25 +43,99 @@ releases:
   values:
     - ./values/victoriatraces.yaml
 
-- name: jaeger
-  namespace: jaeger-system
+# opensearch
+- name: opensearch
+  namespace: opensearch
+  chart: opensearch/opensearch
+  version: 3.7.0
+  values:
+    - ./values/opensearch.yaml
+
+## tenant-1
+
+# vt ui
+- name: jaeger-ui-1
+  namespace: cluster-tenant-1
+  chart: ./charts/jaeger-ui
+  needs:
+    - ingress-nginx/ingress-nginx
+    - monitoring/victoriatraces
+  values:
+    - ./values/jaeger-ui-1.yaml
+
+# jaeger backend + ui
+- name: jaeger-1
+  namespace: cluster-tenant-1
   chart: jaegertracing/jaeger
   version: 4.11.0
   needs:
-    - opensearch/opensearch
-    - monitoring/victoriatraces
     - ingress-nginx/ingress-nginx
+    - opensearch/opensearch
   values:
-    - ./values/jaeger.yaml
-    
-- name: otelcol
-  namespace: otel-system
+    - ./values/jaeger-1.yaml
+
+# collector (forward to vt + jaeger)
+- name: otelcol-1
+  namespace: cluster-tenant-1
   chart: open-telemetry/opentelemetry-collector
   version: 0.158.2
   needs:
-    - jaeger-system/hotrod
-    - jaeger-system/jaeger
+    - monitoring/victoriatraces
+    - cluster-tenant-1/jaeger-1
+  values:
+    - ./values/otelcol-1.yaml
+
+# web service
+- name: hotrod-1
+  namespace: cluster-tenant-1
+  chart: ./charts/hotrod
+  needs:
+    - ingress-nginx/ingress-nginx
+    - cluster-tenant-1/otelcol-1
+  values:
+    - ./values/hotrod-1.yaml
+
+## tenant-2
+
+# vt ui
+- name: jaeger-ui-2
+  namespace: cluster-tenant-2
+  chart: ./charts/jaeger-ui
+  needs:
+    - ingress-nginx/ingress-nginx
     - monitoring/victoriatraces
   values:
-    - ./values/otelcol.yaml
-    
+    - ./values/jaeger-ui-2.yaml
+
+# jaeger backend + ui
+- name: jaeger-2
+  namespace: cluster-tenant-2
+  chart: jaegertracing/jaeger
+  version: 4.11.0
+  needs:
+    - ingress-nginx/ingress-nginx
+    - opensearch/opensearch
+  values:
+    - ./values/jaeger-2.yaml
+
+# collector (forward to vt + jaeger)
+- name: otelcol-2
+  namespace: cluster-tenant-2
+  chart: open-telemetry/opentelemetry-collector
+  version: 0.158.2
+  needs:
+    - monitoring/victoriatraces
+    - cluster-tenant-2/jaeger-2
+  values:
+    - ./values/otelcol-2.yaml
+
+# web service
+- name: hotrod-2
+  namespace: cluster-tenant-2
+  chart: ./charts/hotrod
+  needs:
+    - ingress-nginx/ingress-nginx
+    - cluster-tenant-2/otelcol-2
+  values:
+    - ./values/hotrod-2.yaml
+

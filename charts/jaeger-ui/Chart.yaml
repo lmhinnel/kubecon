@@ -1,0 +1,5 @@
+apiVersion: v2
+name: jaeger-ui
+description: Jaeger UI backed by VictoriaTraces
+version: 0.1.0
+appVersion: latest

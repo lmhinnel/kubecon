@@ -1,0 +1,6 @@
+extraEnvs:
+  - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+    value: http://otelcol-1-opentelemetry-collector:4318/v1/traces
+
+ingress:
+  host: hotrod-tenant-1.local

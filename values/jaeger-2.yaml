@@ -23,29 +23,28 @@ userconfig:
               - http://admin:StrongPassword!123@opensearch-cluster-master-headless.opensearch.svc.cluster.local:9200
             tls:
               insecure_skip_verify: true
-
             indices:
-              index_prefix: "jaeger-main"
+              index_prefix: "tenant-2"
               spans:
                 date_layout: "2006-01-02"
                 rollover_frequency: "day"
                 shards: 5
-                replicas: 1
+                replicas: 0
               services:
                 date_layout: "2006-01-02"
                 rollover_frequency: "day"
                 shards: 5
-                replicas: 1
+                replicas: 0
               dependencies:
                 date_layout: "2006-01-02"
                 rollover_frequency: "day"
                 shards: 5
-                replicas: 1
+                replicas: 0
               sampling:
                 date_layout: "2006-01-02"
                 rollover_frequency: "day"
                 shards: 5
-                replicas: 1
+                replicas: 0
         archive_store_elasticsearch:
           elasticsearch:
             server_urls:
@@ -114,7 +113,7 @@ spark:
     - name: OS_NODES_WAN_ONLY
       value: "true"
     - name: OS_INDEX_PREFIX
-      value: jaeger-main
+      value: tenant-2
     - name: OS_USERNAME
       value: admin
     - name: OS_PASSWORD
@@ -125,9 +124,8 @@ jaeger:
     enabled: true
     ingressClassName: nginx
     hosts:
-      - jaeger.local
+      - jaeger-tenant-2.local
     pathType: Prefix
-
   resources:
     requests:
       cpu: 100m

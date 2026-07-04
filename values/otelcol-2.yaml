@@ -1,0 +1,72 @@
+mode: deployment
+
+image:
+  repository: otel/opentelemetry-collector-contrib
+  tag: 0.153.0
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+config:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+          include_metadata: true
+        http:
+          endpoint: 0.0.0.0:4318
+          include_metadata: true
+
+  processors:
+    memory_limiter:
+      check_interval: 1s
+      limit_percentage: 75
+      spike_limit_percentage: 15
+    batch: {}
+    transform:
+      error_mode: ignore
+      trace_statements:
+        - context: span
+          statements:
+            - set(span.attributes["tenant.project_slug"], "tenant-2")
+            - set(span.attributes["tenant.tenant_id"], "tenant-2")
+
+  exporters:
+    nop:
+    debug:
+      verbosity: detailed
+    otlp_http/victoriatraces:
+      traces_endpoint: http://victoriatraces-vt-single-server.monitoring.svc.cluster.local:10428/insert/opentelemetry/v1/traces
+      headers:
+        AccountID: "1"
+        ProjectID: "2"
+    otlp_http/jaeger:
+      endpoint: http://jaeger-2.cluster-tenant-2.svc.cluster.local:4318
+
+  extensions:
+    health_check: {}
+
+  service:
+    extensions: [health_check]
+    pipelines:
+      traces:
+        receivers: [otlp]
+        processors: [transform, memory_limiter, batch]
+        exporters: [otlp_http/victoriatraces, otlp_http/jaeger, debug]
+      metrics:
+        receivers: [otlp]
+        exporters: [nop]
+      logs:
+        receivers: [otlp]
+        exporters: [nop]
+    telemetry:
+      metrics:
+        level: none
+      traces:
+        level: none

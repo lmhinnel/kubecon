@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jaeger-ui-nginx
+  namespace: {{ .Release.Namespace }}
+data:
+  default.conf: |
+    server {
+        listen       16686;
+        server_name  localhost;
+
+        location / {
+            root   /jaeger-ui;
+            try_files $uri $uri/ /index.html;
+        }
+
+        location /api {
+            proxy_pass {{ .Values.victoriaTracesUrl }}/select/jaeger/api;
+            {{- if .Values.headers }}
+            {{- range $key, $value := .Values.headers }}
+            proxy_set_header {{ $key }} {{ $value }};
+            {{- end }}
+            {{- end }}
+        }
+    }

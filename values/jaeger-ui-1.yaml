@@ -1,0 +1,9 @@
+victoriaTracesUrl: http://victoriatraces-vt-single-server.monitoring.svc.cluster.local:10428
+
+headers:
+  x-project-slug: tenant-1
+  AccountID: "1"
+  ProjectID: "1"
+
+ingress:
+  host: vt-tenant-1.local

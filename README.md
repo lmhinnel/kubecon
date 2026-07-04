@@ -1,273 +1,188 @@
 # Jaeger Demo Architecture
 
-This repository defines a local Kubernetes observability demo built (well but actually focus only in distributed tracing in multi-tenant) around Jaeger, OpenSearch, OpenTelemetry Collector, VictoriaTraces, and a custom HotROD workload. The deployment is orchestrated with `helmfile` and is intended to run on a multi-node `kind` cluster.
+- Nghiên cứu về Tracing multi-tenant. Thử nghiệm với Jaeger, VictoriaMetrics, OpenTelemetry Collector, OpenSearch.
+- Deployed with `helmfile` on a `kind` cluster.
 
-## Purpose
+## Flow
 
-The stack demonstrates these ideas:
+Each tenant follows the same pipeline:
 
-- A sample application (`HotROD`) emitting OTLP traces.
-- An OpenTelemetry Collector fan-out pipeline.
-- Jaeger as the main trace UI and dependency analysis layer.
-- OpenSearch as Jaeger's trace storage backend.
-- VictoriaTraces as a second trace backend receiving the same data.
-- OpenSearch Dashboards as a UI for raw search data.
-- NGINX Ingress for local host-based access.
+```mermaid
+flowchart LR
+    H[hotrod-n] --> OC[otelcol-n]
+    OC --> VT[VictoriaTraces]
+    OC --> J[jaeger-n]
 
-## Deployment Topology
+    subgraph "VictoriaTraces Pipeline"
+        VT --> JUI[jaeger-ui-n]
+    end
 
-The cluster shape is defined in [values/kind-config.yaml](./values/kind-config.yaml): one control-plane node and two workers.
+    subgraph "Jaeger Pipeline"
+        J --> JBUILTIN[jaeger-built-in-ui-n]
+    end
 
-The deployed releases are defined in [helmfile.yaml](./helmfile.yaml):
-
-- `ingress-nginx` in namespace `ingress-nginx`
-- `hotrod` in namespace `jaeger-system`
-- `opensearch` in namespace `opensearch`
-- `opensearch-dashboards` in namespace `opensearch`
-- `vm-operator` in namespace `monitoring`
-- `victoriatraces` in namespace `monitoring`
-- `jaeger` in namespace `jaeger-system`
-- `otelcol` in namespace `otel-system`
-
-Dependency ordering is also expressed there with `needs`, so the ingress controller, storage, and tracing backends come up before the collector and workload depend on them.
-
-## High-Level Architecture
-
-```text
-User / Browser
-  |
-  +--> ingress-nginx
-         |
-         +--> hotrod.local ------------> HotROD UI
-         +--> jaeger.local ------------> Jaeger UI / Query
-         +--> opensearch.local --------> OpenSearch Dashboards
-         +--> opensearch-api.local ----> OpenSearch API
-         +--> victoriatraces.local ----> VictoriaTraces
-
-HotROD app
-  |
-  +--> OTLP HTTP --> OpenTelemetry Collector
-                       |
-                       +--> Jaeger OTLP ingest
-                       |      |
-                       |      +--> OpenSearch storage
-                       |      +--> Spark dependencies job
-                       |
-                       +--> VictoriaTraces OTLP HTTP ingest
-
-HotROD load deployment
-  |
-  +--> generates random requests to HotROD
+    J <--> OS[OpenSearch<br/>tenant-n index-prefix]
 ```
 
-## Request and Trace Flow
+- `hotrod-n`: dịch vụ demo + tự call api => gen traces.
+- `otelcol-n`: thu thập traces => gửi đồng thời cho jaeger và VictoriaTraces.
+- `victoriatraces` multi-tenant, via headers (`AccountID`, `ProjectID`).
+- `opensearch` multi-tenant, via index prefixes (`tenant-1`, `tenant-2`).
+- `jaeger-ui-n`: ui cho VictoriaTraces.
+- `jaeger-n`: be+ui cho jaeger.
 
-### 1. Traffic generation
+## Releases
 
-The custom HotROD Helm chart lives under [charts/hotrod](./charts/hotrod/Chart.yaml).
+| Release          | Namespace          | Purpose                                        |
+| ---------------- | ------------------ | ---------------------------------------------- |
+| `ingress-nginx`  | `ingress-nginx`    | Ingress controller                             |
+| `vm-operator`    | `monitoring`       | VictoriaMetrics operator                       |
+| `victoriatraces` | `monitoring`       | Shared trace backend (VictoriaTraces)          |
+| `opensearch`     | `opensearch`       | Shared trace storage (OpenSearch)              |
+| `hotrod-n`       | `cluster-tenant-n` | Tenant-n demo app + gen traces                 |
+| `otelcol-n`      | `cluster-tenant-n` | Tenant-n collector, send traces to jaeger + vt |
+| `jaeger-n`       | `cluster-tenant-n` | Tenant-n Jaeger backend + built-in UI          |
+| `jaeger-ui-n`    | `cluster-tenant-n` | Tenant-n Jaeger UI to visualize VictoriaTraces |
 
-It deploys:
+## URLs
 
-- A `hotrod` application `Deployment` and `Service` in [charts/hotrod/templates/hotrod.yaml](./charts/hotrod/templates/hotrod.yaml)
-- An `Ingress` for `hotrod.local` in [charts/hotrod/templates/ingress.yaml](./charts/hotrod/templates/ingress.yaml)
-- A `hotrod-load` `Deployment` in [charts/hotrod/templates/load-cronjob.yaml](./charts/hotrod/templates/load-cronjob.yaml)
+| URL                            | Description                                 |
+| ------------------------------ | ------------------------------------------- |
+| `http://hotrod-tenant-n.local` | Tenant-n HotROD app                         |
+| `http://jaeger-tenant-n.local` | Tenant-n Jaeger UI (OpenSearch backend)     |
+| `http://vt-tenant-n.local`     | Tenant-n Jaeger UI (VictoriaTraces backend) |
+| `http://opensearch-api.local`  | OpenSearch API                              |
 
-The load generator continuously:
+## Components
 
-- Sleeps a random `1-10` seconds
-- Sends a random `1-10` requests to the HotROD service
-- Alternates between `/config` and `/dispatch`
-- Adds a baggage header so traces are easier to correlate
+### HotROD (`charts/hotrod`)
 
-This creates steady demo traffic without requiring manual interaction.
+Custom chart deploying the [HotROD](https://github.com/jaegertracing/jaeger/tree/main/examples/hotrod) demo app, add a sidecar container that runs a load generator continuously sends random requests to produce steady trace traffic.
 
-Related logs:
-
-- [logs/hotrod-app.log](./logs/hotrod-app.log)
-- [logs/hotrod-curl.log](./logs/hotrod-curl.log)
+- Exports traces via OTLP/HTTP to its namespace-local collector.
+- Tenant-n endpoint: `http://otelcol-n-opentelemetry-collector:4318/v1/traces`
+- Values: [`values/hotrod-n.yaml`](./values/hotrod-n.yaml)
 
 ![HotROD UI](./images/1-hotrod-ui.png)
 
-### 2. Application instrumentation
+### OpenTelemetry Collector (`otelcol-n`)
 
-HotROD is configured to export traces to the OpenTelemetry Collector over OTLP/HTTP using:
+Runs in `deployment` mode. Each collector:
 
-- `OTEL_EXPORTER_OTLP_ENDPOINT=http://otelcol-opentelemetry-collector.otel-system.svc.cluster.local:4318`
+- Receives OTLP on ports `4317` (gRPC) and `4318` (HTTP).
+- Adds tenant attributes to every span (`tenant.project_slug`, `tenant.tenant_id`).
+- Exports to `otlp_http/victoriatraces` with tenant-scoped `AccountID`/`ProjectID` headers.
+- Exports to `otlp_http/jaeger` targeting its namespace-local Jaeger instance on port `4318`.
 
-That configuration appears in [charts/hotrod/templates/hotrod.yaml](./charts/hotrod/templates/hotrod.yaml).
+Values: [`values/otelcol-n.yaml`](./values/otelcol-n.yaml)
 
-### 3. Collector fan-out
+### OpenSearch + Jaeger (`jaeger-n`)
 
-The collector configuration is in [values/otelcol.yaml](./values/otelcol.yaml).
+Upstream `jaegertracing/jaeger` chart (v4.11.0) in Jaeger v2 all-in-one mode. Each instance:
 
-It runs in `deployment` mode and defines:
+- Accepts OTLP on ports `4317`/`4318`.
+- Stores traces in the shared OpenSearch cluster under a multi-tenant index prefix (`tenant-n`).
+- Runs a `Spark CronJob` hourly to compute service dependency graphs.
+- url: http://jaeger-tenant-n.local
 
-- An `otlp` receiver on ports `4317` and `4318`
-- `memory_limiter` and `batch` processors
-- Two exporters:
-  - `otlp/jaeger` to `jaeger.jaeger-system.svc.cluster.local:4317`
-  - `otlphttp/victoriatraces` to VictoriaTraces HTTP ingest
+Values: [`values/opensearch.yaml`](./values/opensearch.yaml), [`values/jaeger-n.yaml`](./values/jaeger-n.yaml)
 
-This means every trace from HotROD is duplicated to both Jaeger and VictoriaTraces.
+![Jaeger traces list](./images/3-jaeger-traces.png)
 
-Related log:
+![Jaeger trace detail waterfall](./images/3-jaeger-trace-detail.png)
 
-- [logs/otel.log](./logs/otel.log)
+![Jaeger select traces to compare](./images/3-jaeger-select-traces-to-compare.png)
 
-### 4. Jaeger ingest, query, and dependency analysis
+![Jaeger trace comparison DAG](./images/3-jaeger-traces-to-compare.png)
 
-Jaeger values are defined in [values/jaeger.yaml](./values/jaeger.yaml).
+![Jaeger service map force directed](./images/3-jaeger-forced-service-maps.png)
 
-This deployment uses the `jaegertracing/jaeger` Helm chart in an all-in-one style deployment, but with an explicit v2-style `userconfig` that enables:
+![Jaeger service map hierarchical](./images/3-jaeger-hier-service-maps.png)
 
-- `healthcheckv2`
-- `jaeger_storage`
-- `jaeger_query`
-- An OTLP receiver
-- A `jaeger_storage_exporter`
+OpenSearch stores raw span and service index documents, accessible via the OpenSearch API:
 
-Jaeger stores traces in OpenSearch using two logical backends:
+![OpenSearch service index](./images/4-os-service-index.png)
 
-- `primary_store_elasticsearch`
-- `archive_store_elasticsearch`
+![OpenSearch span index](./images/4-os-span-index.png)
 
-Both point to the same OpenSearch cluster endpoint with basic auth embedded in the URL and TLS host verification disabled.
+### VictoriaTraces + Jaeger UI (`charts/jaeger-ui`)
 
-The Jaeger UI is exposed through `jaeger.local`.
+- Backend for traces, multi-tenant: `AccountID` and `ProjectID`.
+- url: http://vt-tenant-n.local
 
-#### Spark dependencies job
+Values: [`values/jaeger-ui-n.yaml`](./values/jaeger-ui-n.yaml), [`values/victoriatraces.yaml`](./values/victoriatraces.yaml)
 
-The Jaeger chart also enables the Spark dependencies CronJob:
+Internally, VictoriaTraces stores spans as logs in VictoriaLogs and exposes a Jaeger-compatible query API:
 
-- Enabled in [values/jaeger.yaml](./values/jaeger.yaml)
-- Runs on schedule `0 * * * *`
-- Uses image `ghcr.io/jaegertracing/spark-dependencies/spark-dependencies:v0.7.2-opensearch`
-- Uses `OS_*` environment variables for OpenSearch connectivity
-- Sets `JAVA_OPTS=-Xms512m -Xmx512m` to satisfy Spark driver memory requirements
+![VictoriaTraces architecture](./images/5-vtraces-architecture.png)
 
-This job computes service dependency data that Jaeger can display in its dependency graph view.
+![VictoriaTraces HA setup](./images/5-vtraces-ha-setup.png)
 
-Related log:
+![VictoriaTraces traces explorer](./images/2-victoriatraces.png)
 
-- [logs/jaeger.log](./logs/jaeger.log)
+## Cluster
 
-Jaeger screenshots:
+Cluster shape is defined in [`kind-config.yaml`](./kind-config.yaml):
 
-![Jaeger Traces](./images/3-jaeger-traces.png)
+- 1 control-plane
+- 2 workers
 
-![Jaeger Trace Detail](./images/3-jaeger-trace-detail.png)
+## Key Files
 
-![Jaeger Traces To Compare](./images/3-jaeger-traces-to-compare.png)
+| File                                                         | Purpose                                         |
+| ------------------------------------------------------------ | ----------------------------------------------- |
+| [`helmfile.yaml`](./helmfile.yaml)                           | All release definitions and dependency ordering |
+| [`kind-config.yaml`](./kind-config.yaml)                     | Kind cluster definition                         |
+| [`charts/hotrod`](./charts/hotrod)                           | Custom HotROD chart with load generator         |
+| [`charts/jaeger-ui`](./charts/jaeger-ui)                     | Custom Jaeger UI chart for VictoriaTraces       |
+| [`values/ingress-nginx.yaml`](./values/ingress-nginx.yaml)   | Ingress controller                              |
+| [`values/victoriatraces.yaml`](./values/victoriatraces.yaml) | VictoriaTraces backend                          |
+| [`values/opensearch.yaml`](./values/opensearch.yaml)         | Shared OpenSearch storage                       |
+| [`values/hotrod-1.yaml`](./values/hotrod-1.yaml)             | Tenant-1 HotROD config                          |
+| [`values/otelcol-1.yaml`](./values/otelcol-1.yaml)           | Tenant-1 collector pipeline                     |
+| [`values/jaeger-1.yaml`](./values/jaeger-1.yaml)             | Tenant-1 Jaeger + config Spark job              |
+| [`values/jaeger-ui-1.yaml`](./values/jaeger-ui-1.yaml)       | Tenant-1 VictoriaTraces UI config               |
+| [`values/hotrod-2.yaml`](./values/hotrod-2.yaml)             | Tenant-2 HotROD config                          |
+| [`values/otelcol-2.yaml`](./values/otelcol-2.yaml)           | Tenant-2 collector pipeline                     |
+| [`values/jaeger-2.yaml`](./values/jaeger-2.yaml)             | Tenant-2 Jaeger + config Spark job              |
+| [`values/jaeger-ui-2.yaml`](./values/jaeger-ui-2.yaml)       | Tenant-2 VictoriaTraces UI config               |
 
-![Jaeger Select Traces To Compare](./images/3-jaeger-select-traces-to-compare.png)
+## Compare
 
-![Jaeger Forced Service Maps](./images/3-jaeger-forced-service-maps.png)
+|                     | Jaeger + OpenSearch                                                                                              | VictoriaTraces                                                           |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Storage**         | OpenSearch - separate cluster, index per tenant via prefix, allow different storage type                         | VictoriaLogs (built-in) - spans stored as logs internally, single binary |
+| **Multi-tenancy**   | Index prefix per tenant (`tenant-1`, `tenant-2`)                                                                 | Native: `AccountID` / `ProjectID` headers                                |
+| **Service graph**   | Yes - full depth (e.g. frontend → driver → redis-manual → mysql), powered by hourly (configurable) Spark CronJob | Yes - direct dependencies only (first hop), real-time, no Spark needed   |
+| **HA setup**        | Addon type => 1 cluster = 1 jaeger release                                                                       | Built-in: dual single-node + vmauth load balancer                        |
+| **Raw data access** | OpenSearch API - full JSON span/service documents queryable                                                      | VictoriaLogs API - LogsQL queries on span data                           |
+| **Complexity**      | High - Jaeger + OpenSearch + Spark CronJob                                                                       | Low - single binary, no external storage                                 |
+| **Maturity**        | Mature, widely adopted                                                                                           | Newer project (VictoriaMetrics ecosystem)                                |
 
-![Jaeger Hierarchical Service Maps](./images/3-jaeger-hier-service-maps.png)
+### Service graph comparison
 
-## Storage Layer
+Jaeger (via Spark job) computes full multi-hop dependencies:
 
-### OpenSearch
+![Jaeger service graph](./images/6-service-graph-jaeger.png)
 
-OpenSearch values are in [values/opensearch.yaml](./values/opensearch.yaml).
-
-Current characteristics:
-
-- Single-node cluster
-- `10Gi` persistent volume
-- Security plugin disabled with `plugins.security.disabled: true`
-- Admin password still provided as an env var
-- Exposed by ingress at `opensearch-api.local`
-
-Jaeger writes trace, service, sampling, and dependency indices here with prefix `jaeger-main`.
-
-Related log:
-
-- [logs/os.log](./logs/os.log)
-
-OpenSearch index screenshots:
-
-![OpenSearch Service Index](./images/4-os-service-index.png)
-
-![OpenSearch Span Index](./images/4-os-span-index.png)
-
-### OpenSearch Dashboards
-
-Dashboard values are in [values/opensearch-dashboards.yaml](./values/opensearch-dashboards.yaml), with a separate ingress manifest in [values/opensearch-dashboards-ingress.yaml](./values/opensearch-dashboards-ingress.yaml).
-
-It connects directly to the in-cluster OpenSearch service and is exposed at `opensearch.local`.
-
-Related log:
-
-- [logs/os-dashboards.log](./logs/os-dashboards.log)
-
-### VictoriaTraces
-
-VictoriaTraces values are in [values/victoriatraces.yaml](./values/victoriatraces.yaml).
-
-This backend receives the same traces as Jaeger via the collector fan-out. It provides:
-
-- `5Gi` persistent storage
-- One day of retention
-- Ingress at `victoriatraces.local`
-
-It is useful as a second tracing backend for comparison or validation.
-
-Related log:
-
-- [logs/victoriatraces-vt-single-server.log](./logs/victoriatraces-vt-single-server.log)
-
-![VictoriaTraces UI](./images/2-victoriatraces.png)
-
-## Networking and Ingress
-
-The ingress controller is configured in [values/ingress-nginx.yaml](./values/ingress-nginx.yaml) as a `LoadBalancer` service.
-
-Local hostnames used by this repo:
-
-- `hotrod.local`
-- `jaeger.local`
-- `opensearch.local`
-- `opensearch-api.local`
-- `victoriatraces.local`
-
-These names are only useful once your local DNS or `/etc/hosts` resolves them to the ingress endpoint.
-
-## Namespaces
-
-- `ingress-nginx`: ingress controller
-- `jaeger-system`: HotROD and Jaeger
-- `opensearch`: OpenSearch and Dashboards
-- `monitoring`: VictoriaMetrics operator and VictoriaTraces
-- `otel-system`: OpenTelemetry Collector
-
-## Files and Their Roles
-
-### Active deployment files
-
-- [helmfile.yaml](./helmfile.yaml): top-level orchestration
-- [values/kind-config.yaml](./values/kind-config.yaml): local cluster definition
-- [values/ingress-nginx.yaml](./values/ingress-nginx.yaml): ingress controller values
-- [values/jaeger.yaml](./values/jaeger.yaml): Jaeger and Spark dependencies values
-- [values/otelcol.yaml](./values/otelcol.yaml): OTEL Collector pipeline
-- [values/opensearch.yaml](./values/opensearch.yaml): OpenSearch values
-- [values/opensearch-dashboards.yaml](./values/opensearch-dashboards.yaml): Dashboards values
-- [values/opensearch-dashboards-ingress.yaml](./values/opensearch-dashboards-ingress.yaml): Dashboards ingress
-- [values/victoriatraces.yaml](./values/victoriatraces.yaml): VictoriaTraces values
-- [charts/hotrod](./charts/hotrod/Chart.yaml): custom demo application chart
-
-### Reference or alternate files
-
-- [values/hotrod.yaml](./values/hotrod.yaml): standalone HotROD manifest; not used by `helmfile` because the custom chart is used instead
-- [values/victoriametrics.yaml](./values/victoriametrics.yaml): VictoriaMetrics server config; currently not referenced by `helmfile.yaml`
-- [charts/hotrod/files/curls.sh](./charts/hotrod/files/curls.sh): earlier curl examples; current load script is embedded in the template ConfigMap
-- [so-sanh-tracing-tools.md](./so-sanh-tracing-tools.md): comparison document for tracing products; not part of deployment
-
-## Operational Notes
-
-- OpenSearch is configured as a single node, so this is a demo or workshop topology rather than a production HA design.
-- Jaeger storage is configured through OpenSearch-compatible Elasticsearch settings because that is how the current Jaeger chart exposes the backend.
-- The Spark dependencies job uses the OpenSearch-specific image variant to avoid the older Elasticsearch-Hadoop version mismatch.
-- The collector duplicates traces to both Jaeger and VictoriaTraces, which is useful for backend comparison but doubles trace export traffic.
-
-The result is a compact but realistic observability lab for comparing trace backends and demonstrating OpenTelemetry-to-Jaeger data flow on Kubernetes.
+VictoriaTraces shows only direct (first-hop) dependencies, computed in real-time:
+
+![VictoriaTraces service graph](./images/6-service-graph-vt.png)
+
+### Problems
+
+- Not a problem:
+  - API compatibility
+  - Đủ các tính năng chính: traces list, trace detail, compare traces, service graph
+
+- Jaeger
+  - Mỗi tenant sẽ cài như một addon, cần check auth với dịch vụ logging, cần đảm bảo LB đủ khỏe
+  - Spark job chạy hourly, nên service graph không real-time. Tuy nhiên thì lại đầy đủ hơn so với VictoriaTraces.
+  - Không có built-in multi-tenant
+  - Hiệu năng xử lý log không bằng VictoriaLogs (theo như so sánh trong docs [so-sanh-tracing-tools.md](./so-sanh-tracing-tools.md))
+  - **Định hướng:** Cài như 1 addon (có cấu hình spark job), lưu log theo tenant trên opensearch.
+
+- VictoriaTraces
+  - Không có built-in service graph, chỉ show direct dependencies (first hop) thôi không đầy đủ như Jaeger, nhưng bù lại là real-time.
+  - Chưa release v1 => might breaking changes, nhma có vẻ khá tiềm năng, not sure though
+  - **Định hướng:** Cài 1 VictoriaTraces cho tất cả tenant, dùng built-in service graph, lưu log theo tenant trong VictoriaLogs.

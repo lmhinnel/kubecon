@@ -1,0 +1,7 @@
+victoriaTracesUrl: http://victoriatraces-vt-single-server.monitoring.svc.cluster.local:10428
+jaegerUiVersion: v2.14.0
+
+headers: {}
+
+ingress:
+  host: jaeger.local

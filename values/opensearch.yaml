@@ -1,3 +1,5 @@
+clusterName: opensearch
+
 singleNode: true
 persistence:
   size: 10Gi
@@ -8,7 +10,7 @@ extraEnvs:
 
 config:
   opensearch.yml: |
-    cluster.name: opensearch-cluster
+    cluster.name: opensearch
     network.host: 0.0.0.0
     plugins.security.disabled: true
 

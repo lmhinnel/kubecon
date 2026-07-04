@@ -1,3 +1,52 @@
+{{- if .Values.load.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hotrod-load-scripts
+  namespace: {{ .Release.Namespace }}
+data:
+  curls.sh: |
+    #!/bin/sh
+    BASE_URL="http://localhost:8080"
+    CUSTOMERS="123 392 731 567"
+    SESSION=0
+
+    nonse()    { od -An -N4 -tu4 /dev/urandom | awk '{printf "0.%s", $1}'; }
+    rand_int() { od -An -N1 -tu1 /dev/urandom | awk -v m="$1" '{print $1 % m}'; }
+
+    hotrod_curl() {
+      url="$1"; shift
+      curl -s "$url" \
+        -H 'Accept: */*' \
+        -H 'Accept-Language: ja-JP,ja;q=0.9,en-GB;q=0.8,en;q=0.7,vi-VN;q=0.6,vi;q=0.5,en-US;q=0.4' \
+        -H 'DNT: 1' \
+        -H 'Referer: http://hotrod.local/' \
+        -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36' \
+        -H 'X-Requested-With: XMLHttpRequest' \
+        "$@"
+    }
+
+    while true; do
+      SLEEP_SECONDS=$(($(rand_int 10) + 1))
+      COUNT=$(($(rand_int 10) + 1))
+      SESSION=$((SESSION + 1))
+      echo "Session $SESSION: sleeping ${SLEEP_SECONDS}s, then sending $COUNT requests"
+      sleep "$SLEEP_SECONDS"
+
+      i=1
+      while [ "$i" -le "$COUNT" ]; do
+        BAGGAGE="baggage: session=$SESSION, request=$SESSION-$i"
+        if [ "$(rand_int 2)" = "0" ]; then
+          hotrod_curl "$BASE_URL/config?nonse=$(nonse)" -H "$BAGGAGE"
+        else
+          CUSTOMER=$(echo "$CUSTOMERS" | awk -v idx="$(rand_int 4)" '{print $(idx+1)}')
+          hotrod_curl "$BASE_URL/dispatch?customer=$CUSTOMER&nonse=$(nonse)" -H "$BAGGAGE"
+        fi
+        i=$((i + 1))
+      done
+    done
+---
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -18,9 +67,13 @@ spec:
           image: jaegertracing/example-hotrod:latest
           args:
             - all
+          {{- if .Values.extraEnvs }}
           env:
-            - name: OTEL_EXPORTER_OTLP_ENDPOINT
-              value: http://otelcol-opentelemetry-collector.otel-system.svc.cluster.local:4318
+          {{- range .Values.extraEnvs }}
+            - name: {{ .name }}
+              value: {{ .value }}
+          {{- end }}
+          {{- end }}
           ports:
             - containerPort: 8080
             - containerPort: 8083
@@ -31,6 +84,28 @@ spec:
             requests:
               cpu: "250m"
               memory: "128Mi"
+        {{- if .Values.load.enabled }}
+        - name: load
+          image: {{ .Values.load.image }}
+          command: ["sh", "/scripts/curls.sh"]
+          volumeMounts:
+            - name: load-scripts
+              mountPath: /scripts
+          resources:
+            limits:
+              cpu: "100m"
+              memory: "32Mi"
+            requests:
+              cpu: "10m"
+              memory: "16Mi"
+        {{- end }}
+      {{- if .Values.load.enabled }}
+      volumes:
+        - name: load-scripts
+          configMap:
+            name: hotrod-load-scripts
+            defaultMode: 0755
+      {{- end }}
 ---
 apiVersion: v1
 kind: Service

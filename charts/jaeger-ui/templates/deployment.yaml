@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jaeger-ui
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jaeger-ui
+  template:
+    metadata:
+      labels:
+        app: jaeger-ui
+    spec:
+      initContainers:
+        - name: download-assets
+          image: busybox:latest
+          command: [sh, -c]
+          args:
+            - |
+              wget -O /tmp/assets.tar.gz \
+                https://github.com/jaegertracing/jaeger-ui/releases/download/{{ .Values.jaegerUiVersion }}/assets.tar.gz \
+              && tar -xzf /tmp/assets.tar.gz -C /jaeger-ui --strip-components=3
+          volumeMounts:
+            - name: jaeger-ui-assets
+              mountPath: /jaeger-ui
+
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 16686
+              name: ui
+          volumeMounts:
+            - name: jaeger-ui-assets
+              mountPath: /jaeger-ui
+              readOnly: true
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+
+      volumes:
+        - name: jaeger-ui-assets
+          emptyDir: {}
+        - name: nginx-config
+          configMap:
+            name: jaeger-ui-nginx

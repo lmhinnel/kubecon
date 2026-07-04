@@ -20,3 +20,12 @@ server:
       - name: victoriatraces.local
         path: /
         port: 10428
+  
+  extraArgs:
+    servicegraph.enableTask: true
+  
+  image:
+    registry: docker.io
+    repository: victoriametrics/victoria-traces
+    tag: v0.9.3
+    pullPolicy: Always

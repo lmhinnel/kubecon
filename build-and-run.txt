@@ -1,0 +1,7 @@
+kind create cluster --config kind-config.yaml
+
+cloud-provider-kind
+
+helmfile sync
+
+kubectl get ingress -A -o jsonpath='{range .items[*]}{.status.loadBalancer.ingress[0].ip}{" "}{.spec.rules[*].host}{"\n"}{end}' | sudo tee -a /etc/hosts
