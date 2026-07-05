@@ -1,0 +1,5 @@
+# Values for jetstack/cert-manager.
+# Usage: helm install cert-manager jetstack/cert-manager -f values/cert-manager.yaml
+
+crds:
+  enabled: true

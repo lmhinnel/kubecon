@@ -1,0 +1,4 @@
+# Values for charts/cluster-issuer.
+# Usage: helm install cluster-issuer ./charts/cluster-issuer -f values/cluster-issuer.yaml
+
+name: selfsigned-issuer

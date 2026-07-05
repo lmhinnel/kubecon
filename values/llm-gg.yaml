@@ -1,0 +1,16 @@
+# Example values override for charts/llm-gg.
+# Usage: helm install llm-gg ./charts/llm-gg -f values/llm-gg.yaml
+#
+# Do not commit a real API key here — pass it separately, e.g.:
+#   helm install llm-gg ./charts/llm-gg -f values/llm-gg.yaml \
+#     --set gemini.env.GEMINI_API_KEY=...
+
+gemini:
+  env:
+    GEMINI_API_KEY: ""
+    GEMINI_MODEL: "gemini-flash-latest"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  host: "llm-gg.local"

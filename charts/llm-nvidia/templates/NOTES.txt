@@ -1,0 +1,28 @@
+llm-nvidia has been deployed.
+
+{{- if .Values.ingress.enabled }}
+
+Add a host entry (if testing locally) and call the chat endpoint through the ingress
+(backed by NVIDIA, model: {{ .Values.nvidia.env.NVIDIA_MODEL }}):
+  echo "127.0.0.1 {{ .Values.ingress.host }}" | sudo tee -a /etc/hosts
+  curl -X POST http://{{ .Values.ingress.host }}{{ .Values.ingress.path }}chat \
+    -H "Host: {{ .Values.ingress.host }}" \
+    -H "Content-Type: application/json" \
+    -d '{"message": "Hello"}'
+{{- else }}
+
+Port-forward the service:
+  kubectl port-forward svc/{{ include "llm-nvidia.fullname" . }} 8080:{{ .Values.service.port }}
+
+Call the chat endpoint (backed by NVIDIA, model: {{ .Values.nvidia.env.NVIDIA_MODEL }}):
+  curl -X POST http://localhost:8080/chat \
+    -H "Content-Type: application/json" \
+    -d '{"message": "Hello"}'
+{{- end }}
+
+{{- if and (not .Values.nvidia.env.NVIDIA_API_KEY) (not .Values.nvidia.existingSecret) }}
+
+WARNING: nvidia.env.NVIDIA_API_KEY is empty and no existingSecret was set.
+Requests to NVIDIA will fail with 401 until you supply an API key, e.g.:
+  helm upgrade --install llm-nvidia ./charts/llm-nvidia --set nvidia.env.NVIDIA_API_KEY=nvapi-...
+{{- end }}

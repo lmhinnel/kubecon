@@ -1,0 +1,17 @@
+# Example values override for charts/llm-mistral.
+# Usage: helm install llm-mistral ./charts/llm-mistral -f values/llm-mistral.yaml
+#
+# Do not commit a real API key here — pass it separately, e.g.:
+#   helm install llm-mistral ./charts/llm-mistral -f values/llm-mistral.yaml \
+#     --set mistral.env.MISTRAL_API_KEY=...
+
+mistral:
+  env:
+    MISTRAL_API_KEY: ""
+    MISTRAL_AGENT_ID: ""
+    MISTRAL_AGENT_VERSION: "0"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  host: "llm-mistral.local"

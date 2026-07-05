@@ -1,0 +1,12 @@
+# Values for charts/chatbot-ui.
+# Usage: helm install chatbot-ui ./charts/chatbot-ui -f values/chatbot-ui.yaml
+
+backend:
+  serviceName: "llm-nvidia-llm-nvidia"
+  namespace: "default"
+  servicePort: 80
+
+ingress:
+  enabled: true
+  className: "nginx"
+  host: "chat.local"

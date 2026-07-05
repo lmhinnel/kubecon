@@ -1,0 +1,6 @@
+apiVersion: v2
+name: llm-nvidia
+description: Sample chat application that calls the NVIDIA API (https://integrate.api.nvidia.com)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

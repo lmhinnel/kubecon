@@ -1,0 +1,6 @@
+apiVersion: v2
+name: llm-gg
+description: Sample chat application that calls the Gemini API generateContent endpoint
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

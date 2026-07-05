@@ -1,0 +1,6 @@
+apiVersion: v2
+name: llm-openrouter
+description: Sample chat application that calls the OpenRouter API (https://openrouter.ai/docs/quickstart)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

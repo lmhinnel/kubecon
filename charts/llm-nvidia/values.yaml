@@ -1,0 +1,44 @@
+replicaCount: 1
+
+image:
+  repository: python
+  tag: "3.11-slim"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 5000
+
+ingress:
+  enabled: false
+  className: "nginx"
+  annotations: {}
+  host: "llm-nvidia.local"
+  path: /
+  pathType: Prefix
+  tls:
+    # Encrypts ingress traffic by default via cert-manager and the
+    # selfsigned-issuer ClusterIssuer (see charts/cluster-issuer).
+    enabled: true
+    clusterIssuer: "selfsigned-issuer"
+    secretName: "llm-nvidia-tls"
+
+nvidia:
+  # Name of an existing Secret to use instead of the one this chart creates.
+  # Must contain all the keys listed under env below.
+  existingSecret: ""
+  # Key/value pairs written into the Secret and injected into the app
+  # container as environment variables via envFrom.
+  env:
+    # Prefer --set nvidia.env.NVIDIA_API_KEY=... on the command line
+    # (or -f a values file that's git-ignored) over committing a real key here.
+    NVIDIA_API_KEY: ""
+    NVIDIA_ENDPOINT: "https://integrate.api.nvidia.com/v1/chat/completions"
+    # Any model slug from https://build.nvidia.com/models
+    NVIDIA_MODEL: "minimaxai/minimax-m3"
+    NVIDIA_MAX_TOKENS: "8192"
+    NVIDIA_TEMPERATURE: "1.00"
+    NVIDIA_TOP_P: "0.95"
+
+resources: {}

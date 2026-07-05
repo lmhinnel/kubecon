@@ -1,0 +1,28 @@
+llm-gg has been deployed.
+
+{{- if .Values.ingress.enabled }}
+
+Add a host entry (if testing locally) and call the chat endpoint through the ingress
+(backed by Gemini, model: {{ .Values.gemini.env.GEMINI_MODEL }}):
+  echo "127.0.0.1 {{ .Values.ingress.host }}" | sudo tee -a /etc/hosts
+  curl -X POST http://{{ .Values.ingress.host }}{{ .Values.ingress.path }}chat \
+    -H "Host: {{ .Values.ingress.host }}" \
+    -H "Content-Type: application/json" \
+    -d '{"message": "Hello"}'
+{{- else }}
+
+Port-forward the service:
+  kubectl port-forward svc/{{ include "llm-gg.fullname" . }} 8080:{{ .Values.service.port }}
+
+Call the chat endpoint (backed by Gemini, model: {{ .Values.gemini.env.GEMINI_MODEL }}):
+  curl -X POST http://localhost:8080/chat \
+    -H "Content-Type: application/json" \
+    -d '{"message": "Hello"}'
+{{- end }}
+
+{{- if and (not .Values.gemini.env.GEMINI_API_KEY) (not .Values.gemini.existingSecret) }}
+
+WARNING: gemini.env.GEMINI_API_KEY is empty and no existingSecret was set.
+Requests to Gemini will fail with 401 until you supply an API key, e.g.:
+  helm upgrade --install llm-gg ./charts/llm-gg --set gemini.env.GEMINI_API_KEY=...
+{{- end }}

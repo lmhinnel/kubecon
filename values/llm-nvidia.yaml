@@ -1,0 +1,16 @@
+# Example values override for charts/llm-nvidia.
+# Usage: helm install llm-nvidia ./charts/llm-nvidia -f values/llm-nvidia.yaml
+#
+# Do not commit a real API key here — pass it separately, e.g.:
+#   helm install llm-nvidia ./charts/llm-nvidia -f values/llm-nvidia.yaml \
+#     --set nvidia.env.NVIDIA_API_KEY=nvapi-...
+
+nvidia:
+  env:
+    NVIDIA_API_KEY: ""
+    NVIDIA_MODEL: "minimaxai/minimax-m3"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  host: "llm-nvidia.local"

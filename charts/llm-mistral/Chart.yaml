@@ -1,0 +1,6 @@
+apiVersion: v2
+name: llm-mistral
+description: Sample chat application that calls a Mistral agent via the Conversations API
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

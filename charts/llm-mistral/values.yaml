@@ -1,0 +1,41 @@
+replicaCount: 1
+
+image:
+  repository: python
+  tag: "3.11-slim"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 5000
+
+ingress:
+  enabled: false
+  className: "nginx"
+  annotations: {}
+  host: "llm-mistral.local"
+  path: /
+  pathType: Prefix
+  tls:
+    # Encrypts ingress traffic by default via cert-manager and the
+    # selfsigned-issuer ClusterIssuer (see charts/cluster-issuer).
+    enabled: true
+    clusterIssuer: "selfsigned-issuer"
+    secretName: "llm-mistral-tls"
+
+mistral:
+  # Name of an existing Secret to use instead of the one this chart creates.
+  # Must contain all the keys listed under env below.
+  existingSecret: ""
+  # Key/value pairs written into the Secret and injected into the app
+  # container as environment variables via envFrom.
+  env:
+    # Prefer --set mistral.env.MISTRAL_API_KEY=... on the command line
+    # (or -f a values file that's git-ignored) over committing a real key here.
+    MISTRAL_API_KEY: ""
+    # Agent created at https://console.mistral.ai/build/agents
+    MISTRAL_AGENT_ID: "ag_019f31e91bd8714a8cc44c8e6be204f7"
+    MISTRAL_AGENT_VERSION: "0"
+
+resources: {}

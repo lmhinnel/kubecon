@@ -1,0 +1,9 @@
+# Values for ingress-nginx/ingress-nginx.
+# Usage: helm install ingress-nginx ingress-nginx/ingress-nginx -f values/ingress-nginx.yaml
+
+controller:
+  ingressClassResource:
+    name: nginx
+    default: true
+  service:
+    type: LoadBalancer

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: cluster-issuer
+description: Self-signed cert-manager ClusterIssuer providing default TLS encryption for ingress in this lab
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

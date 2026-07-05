@@ -1,0 +1,37 @@
+replicaCount: 1
+
+image:
+  repository: nginx
+  tag: "1.27-alpine"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+# Applied to both the in-pod nginx and (when ingress is enabled) the
+# ingress-nginx controller, since base64-encoded image/PDF attachments
+# run larger than nginx's 1m default.
+maxBodySize: "20m"
+
+# Kubernetes Service backing the chat API. nginx proxies /chat to it
+# so the browser never needs cross-origin requests or its own API key.
+backend:
+  serviceName: "llm-nvidia-llm-nvidia"
+  namespace: "default"
+  servicePort: 80
+
+ingress:
+  enabled: false
+  className: "nginx"
+  annotations: {}
+  host: "chat.local"
+  path: /
+  pathType: Prefix
+  tls:
+    enabled: true
+    clusterIssuer: "selfsigned-issuer"
+    secretName: "chatbot-ui-tls"
+
+resources: {}
