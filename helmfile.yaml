@@ -1,6 +1,4 @@
 repositories:
-  - name: vm
-    url: https://victoriametrics.github.io/helm-charts/
   - name: opensearch
     url: https://opensearch-project.github.io/helm-charts/
   - name: jaegertracing
@@ -25,23 +23,7 @@ releases:
   values:
     - ./values/ingress-nginx.yaml
 
-# FLOW: hotrod -> otelcol -> victoriatraces -> jaeger-ui
-#                         -> os + jaeger (included ui)
-
-# victoria-traces
-- name: vm-operator
-  namespace: monitoring
-  chart: vm/victoria-metrics-operator
-  version: 0.65.1
-
-- name: victoriatraces
-  namespace: monitoring
-  chart: vm/victoria-traces-single
-  version: 0.1.9
-  needs:
-    - monitoring/vm-operator
-  values:
-    - ./values/victoriatraces.yaml
+# FLOW: hotrod -> otelcol -> jaeger (opensearch + included ui)
 
 # opensearch
 - name: opensearch
@@ -51,17 +33,17 @@ releases:
   values:
     - ./values/opensearch.yaml
 
-## tenant-1
-
-# vt ui
-- name: jaeger-ui-1
-  namespace: cluster-tenant-1
-  chart: ./charts/jaeger-ui
+- name: opensearch-dashboards
+  namespace: opensearch
+  chart: opensearch/opensearch-dashboards
+  version: 3.7.0
   needs:
     - ingress-nginx/ingress-nginx
-    - monitoring/victoriatraces
+    - opensearch/opensearch
   values:
-    - ./values/jaeger-ui-1.yaml
+    - ./values/opensearch-dashboards.yaml
+
+## tenant-1
 
 # jaeger backend + ui
 - name: jaeger-1
@@ -74,13 +56,12 @@ releases:
   values:
     - ./values/jaeger-1.yaml
 
-# collector (forward to vt + jaeger)
+# collector (forward to jaeger)
 - name: otelcol-1
   namespace: cluster-tenant-1
   chart: open-telemetry/opentelemetry-collector
   version: 0.158.2
   needs:
-    - monitoring/victoriatraces
     - cluster-tenant-1/jaeger-1
   values:
     - ./values/otelcol-1.yaml
@@ -97,16 +78,6 @@ releases:
 
 ## tenant-2
 
-# vt ui
-- name: jaeger-ui-2
-  namespace: cluster-tenant-2
-  chart: ./charts/jaeger-ui
-  needs:
-    - ingress-nginx/ingress-nginx
-    - monitoring/victoriatraces
-  values:
-    - ./values/jaeger-ui-2.yaml
-
 # jaeger backend + ui
 - name: jaeger-2
   namespace: cluster-tenant-2
@@ -118,13 +89,12 @@ releases:
   values:
     - ./values/jaeger-2.yaml
 
-# collector (forward to vt + jaeger)
+# collector (forward to jaeger)
 - name: otelcol-2
   namespace: cluster-tenant-2
   chart: open-telemetry/opentelemetry-collector
   version: 0.158.2
   needs:
-    - monitoring/victoriatraces
     - cluster-tenant-2/jaeger-2
   values:
     - ./values/otelcol-2.yaml

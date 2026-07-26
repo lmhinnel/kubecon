@@ -41,11 +41,6 @@ config:
     nop:
     debug:
       verbosity: detailed
-    otlp_http/victoriatraces:
-      traces_endpoint: http://victoriatraces-vt-single-server.monitoring.svc.cluster.local:10428/insert/opentelemetry/v1/traces
-      headers:
-        AccountID: "1"
-        ProjectID: "1"
     otlp_http/jaeger:
       endpoint: http://jaeger-1.cluster-tenant-1.svc.cluster.local:4318
 
@@ -58,7 +53,7 @@ config:
       traces:
         receivers: [otlp]
         processors: [transform, memory_limiter, batch]
-        exporters: [otlp_http/victoriatraces, otlp_http/jaeger, debug]
+        exporters: [otlp_http/jaeger, debug]
       metrics:
         receivers: [otlp]
         exporters: [nop]

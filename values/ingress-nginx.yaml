@@ -1,6 +1,6 @@
 controller:
   service:
-    type: LoadBalancer
+    type: ClusterIP
 
   resources:
     requests:
