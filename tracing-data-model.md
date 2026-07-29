@@ -1,0 +1,21 @@
+- indexes:
+  - project_slug-jaeger-span-2026-07-26: green
+  - project_slug-jaeger-service-2026-07-26: green
+  - project_slug-jaeger-dependencies-2026-07-26: yellow
+- storage:
+  - GET project_slug-jaeger-*/_stats/store?human=true > images/project_slug_stats.png
+
+- input:
+  - fixed:
+    - project_slug
+  - var:
+    - shards: 1 -> 10
+    - size_per_shard(GB): 10GB - 50GB (search-heavy -> write-heavy)
+    - replicas: 0, 1, 2
+    - ism_policy: delete_1w, delete_2w, delete_3w, delete_1m, delete_3m, delete_6m, delete_1y
+  - calc:
+    - total_size(GB): shards * size_per_shard * (1 + replicas)
+    - days: 7, 14, 21, 30, 90, 180, 365
+    - fee: (total_size(GB) * fee_per_GB_per_day * fee_controller) * days
+- roadmap:
+  - https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/

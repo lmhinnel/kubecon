@@ -1,0 +1,6 @@
+# vendor/jaeger is pinned to tag v2.19.0 (commit 48f1e461) via the gitlink below.
+# .gitmodules has no "tag" key; `git submodule update --remote` only follows branches.
+# To move to a newer tag: cd vendor/jaeger && git fetch --tags && git checkout <tag>, then commit the gitlink change.
+[submodule "vendor/jaeger"]
+	path = vendor/jaeger
+	url = git@github.com:jaegertracing/jaeger.git

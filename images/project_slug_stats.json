@@ -1,0 +1,198 @@
+{
+    "_shards": {
+        "total": 36,
+        "successful": 33,
+        "failed": 0
+    },
+    "_all": {
+        "primaries": {
+            "store": {
+                "size": "2gb",
+                "size_in_bytes": 2192763802,
+                "reserved": "0b",
+                "reserved_in_bytes": 0
+            }
+        },
+        "total": {
+            "store": {
+                "size": "2gb",
+                "size_in_bytes": 2192763802,
+                "reserved": "0b",
+                "reserved_in_bytes": 0
+            }
+        }
+    },
+    "indices": {
+        "tenant-1-jaeger-span-2026-07-28": {
+            "uuid": "IJvMVZ84QCWFuaIXNqlBrw",
+            "primaries": {
+                "store": {
+                    "size": "668.8mb",
+                    "size_in_bytes": 701387466,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            },
+            "total": {
+                "store": {
+                    "size": "668.8mb",
+                    "size_in_bytes": 701387466,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            }
+        },
+        "tenant-1-jaeger-service-2026-07-27": {
+            "uuid": "hGR_G6qdTaSSRBBe5gvJbw",
+            "primaries": {
+                "store": {
+                    "size": "19.1kb",
+                    "size_in_bytes": 19568,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            },
+            "total": {
+                "store": {
+                    "size": "19.1kb",
+                    "size_in_bytes": 19568,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            }
+        },
+        "tenant-1-jaeger-service-2026-07-28": {
+            "uuid": "QtMzwYD3TH6olxIAiz4eAw",
+            "primaries": {
+                "store": {
+                    "size": "19.1kb",
+                    "size_in_bytes": 19568,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            },
+            "total": {
+                "store": {
+                    "size": "19.1kb",
+                    "size_in_bytes": 19568,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            }
+        },
+        "tenant-1-jaeger-span-2026-07-26": {
+            "uuid": "bUN14gqqQ8SL4UYvqq8Bzg",
+            "primaries": {
+                "store": {
+                    "size": "485.6mb",
+                    "size_in_bytes": 509247474,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            },
+            "total": {
+                "store": {
+                    "size": "485.6mb",
+                    "size_in_bytes": 509247474,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            }
+        },
+        "tenant-1-jaeger-span-2026-07-27": {
+            "uuid": "rw0qo12gQ3mEL_AtpuBxUA",
+            "primaries": {
+                "store": {
+                    "size": "936.4mb",
+                    "size_in_bytes": 981899127,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            },
+            "total": {
+                "store": {
+                    "size": "936.4mb",
+                    "size_in_bytes": 981899127,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            }
+        },
+        "tenant-1-jaeger-dependencies-2026-07-27": {
+            "uuid": "lV__0o5MQciSjurwU-xX9w",
+            "primaries": {
+                "store": {
+                    "size": "41.6kb",
+                    "size_in_bytes": 42635,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            },
+            "total": {
+                "store": {
+                    "size": "41.6kb",
+                    "size_in_bytes": 42635,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            }
+        },
+        "tenant-1-jaeger-dependencies-2026-07-28": {
+            "uuid": "9HzQVLjET1mIMtF0VWnUNQ",
+            "primaries": {
+                "store": {
+                    "size": "49.1kb",
+                    "size_in_bytes": 50334,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            },
+            "total": {
+                "store": {
+                    "size": "49.1kb",
+                    "size_in_bytes": 50334,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            }
+        },
+        "tenant-1-jaeger-service-2026-07-26": {
+            "uuid": "F1_vnOGRRO6NWB9E8DRwyQ",
+            "primaries": {
+                "store": {
+                    "size": "66.4kb",
+                    "size_in_bytes": 68002,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            },
+            "total": {
+                "store": {
+                    "size": "66.4kb",
+                    "size_in_bytes": 68002,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            }
+        },
+        "tenant-1-jaeger-dependencies-2026-07-26": {
+            "uuid": "zhnTDLjXQU6uA10L7ddDdA",
+            "primaries": {
+                "store": {
+                    "size": "28.9kb",
+                    "size_in_bytes": 29628,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            },
+            "total": {
+                "store": {
+                    "size": "28.9kb",
+                    "size_in_bytes": 29628,
+                    "reserved": "0b",
+                    "reserved_in_bytes": 0
+                }
+            }
+        }
+    }
+}
